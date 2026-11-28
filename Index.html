@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pingpingshop</title>
+<style>
+:root{--blue:#f05a28;--navy:#71301f;--ink:#182b49;--muted:#78879b;--pink:#ef4774}
+*{box-sizing:border-box}body{margin:0;background:#edf4fc;color:var(--ink);font-family:Arial,"Noto Sans Thai","Noto Sans Lao",sans-serif}
+button,input,select{font:inherit}.page{max-width:1100px;margin:auto;background:#f7faff;min-height:100vh;padding-bottom:88px}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px #173d7010}
+.brand{width:46px;height:46px;flex:0 0 46px;border-radius:14px;overflow:hidden;display:grid;place-items:center;box-shadow:0 4px 12px rgba(185,28,28,.22);background:linear-gradient(135deg,#c81e1e,#f05a28)}
+.brand svg{width:100%;height:100%;display:block}
+.searchbox{height:44px;display:flex;align-items:center;gap:9px;padding:0 14px;background:#fff4ef;border:1px solid #e8f0fb;border-radius:14px;flex:1}
+.searchbox input{border:0;outline:0;background:transparent;width:100%;min-width:0}.searchbox button{border:0;background:none;color:var(--blue);font-weight:800;white-space:nowrap;cursor:pointer}
+.top-action{border:0;background:#fff;color:var(--navy);font-size:24px;position:relative}.cart-count{position:absolute;top:-5px;right:-7px;background:var(--pink);color:#fff;border-radius:20px;font-size:10px;padding:2px 5px}
+.branding-space{position:relative;height:250px;width:calc(100% - 32px);margin:14px 16px 8px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,244,238,.28));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.78);box-shadow:0 10px 30px rgba(23,61,112,.08);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;overflow:hidden}
+.branding-space.has-banner{padding:0;background:#fff}
+.branding-space img{width:100%;height:100%;object-fit:cover;display:block}
+.glass-ad-text{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:.3px;padding:10px 22px;border-radius:12px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.65)}
+@media(max-width:420px){.branding-space{height:190px;width:calc(100% - 20px);margin:10px 10px 6px}.glass-ad-text{font-size:16px;padding:8px 16px}}
+.tabs{display:flex;gap:22px;align-items:center;overflow:auto;white-space:nowrap;background:#fff;padding:14px 18px;border-bottom:1px solid #e8eef6;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:5px 0 10px;color:#68778b;font-weight:700;cursor:pointer;position:relative}.tab.active{color:var(--blue)}.tab.active:after{content:"";height:3px;border-radius:5px;background:var(--blue);position:absolute;bottom:0;left:0;right:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px 10px}.section-head h2{font-size:19px;margin:0;color:var(--navy)}.section-head span{font-size:12px;color:var(--muted)}
+.product-grid{padding:0 14px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 13px #153f7110;min-width:0}
+.photo-wrap{position:relative;background:#edf3fa}.photo-wrap img{width:100%;height:clamp(165px,27vw,280px);object-fit:cover;display:block}.sale{position:absolute;top:9px;right:0;background:#ef3970;color:white;font-weight:800;padding:5px 9px;border-radius:8px 0 0 8px;font-size:12px}
+.extra{position:absolute;bottom:8px;left:8px;background:#00aeb4;color:#fff;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:bold}
+.details{padding:10px 11px 12px}.badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.badge{background:#fff0e9;color:#f05a28;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700}.badge.pink{background:#ffe9ef;color:#df3e69}.badge.mission{background:#fef3c7;color:#b45309}
+.name{font-size:13px;line-height:1.45;height:38px;overflow:hidden;color:#283a55}.price-row{display:flex;align-items:baseline;gap:7px;margin-top:6px}.price{font-size:18px;color:#df3e69;font-weight:800}.old{font-size:11px;color:#9aa5b3;text-decoration:line-through}
+.meta{font-size:11px;color:#8491a2;margin-top:5px}.rating{color:#f4ae24;font-weight:bold}.buy-row{display:flex;gap:6px;margin-top:9px}.buy{flex:1;border:0;background:var(--blue);color:white;border-radius:8px;padding:8px 5px;font-size:11px;font-weight:800;cursor:pointer}.heart{width:34px;border:1px solid #f3d8cf;border-radius:8px;background:#fff;color:#66809f;font-size:17px;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);background:#fff;border-radius:15px}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1100px);height:68px;background:#fff;box-shadow:0 -4px 18px #173d7015;display:grid;grid-template-columns:repeat(4,1fr);border-radius:14px 14px 0 0}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9aa8ba;text-decoration:none;font-size:11px;font-weight:600}.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--blue)}
+@media(min-width:700px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-left:18px;padding-right:18px}.tabs{padding-left:22px}.section-head{padding-left:22px;padding-right:22px}}
+@media(max-width:420px){.topbar{padding:9px 10px;gap:8px}.brand{width:40px;height:40px;flex-basis:40px}.tabs{gap:18px;padding:12px}.product-grid{gap:9px;padding:0 9px 18px}.details{padding:8px}.name{font-size:12px}.price{font-size:16px}}
+
+/* Compact search + language selector */
+.topbar{gap:10px;padding:10px 16px}
+.brand{width:44px;height:44px;flex:0 0 44px}
+.searchbox{height:40px;flex:1 1 460px;max-width:620px;min-width:120px;padding:0 11px;gap:7px;border-radius:13px}
+.searchbox input{font-size:13px}
+.searchbox button{font-size:13px;padding:5px 3px}
+.search-symbol{font-size:22px;line-height:1}
+.language-wrap{position:relative;flex:0 0 auto}
+.language-button{height:40px;min-width:88px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #f6d9ce;border-radius:13px;background:#fff;color:#71301f;font-size:13px;font-weight:700;box-shadow:0 2px 8px #1c5ba010;cursor:pointer}
+.language-chevron{font-size:16px;color:#7890ad;margin-left:1px}
+.language-menu{position:absolute;right:0;top:calc(100% + 8px);width:142px;padding:6px;background:#fff;border:1px solid #e5edf7;border-radius:13px;box-shadow:0 10px 28px #173d7025;z-index:50}
+.language-menu[hidden]{display:none}
+.language-menu button{width:100%;display:flex;align-items:center;gap:9px;padding:10px;border:0;border-radius:9px;background:#fff;color:#71301f;text-align:left;font-size:13px;cursor:pointer}
+.language-menu button:hover{background:#fff1eb}
+.top-action{font-size:22px;padding:5px 4px;flex:0 0 auto;cursor:pointer}
+@media(max-width:520px){
+ .topbar{gap:7px;padding:8px 9px}
+ .brand{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+ .searchbox{height:36px;min-width:0;padding:0 8px;gap:5px}
+ .searchbox input{font-size:11px}
+ .searchbox input::placeholder{font-size:10px}
+ .searchbox button{font-size:11px}
+ .search-symbol{font-size:19px}
+ .language-button{height:36px;min-width:67px;padding:0 6px;gap:4px;font-size:11px;border-radius:11px}
+ .language-chevron{font-size:13px}
+ .top-action{font-size:20px;padding:3px 2px}
+}
+@media(max-width:360px){
+ .topbar{gap:5px;padding-left:7px;padding-right:7px}
+ .brand{width:35px;height:35px;flex-basis:35px}
+ .searchbox{padding:0 6px}
+ .searchbox input{font-size:10px}
+ .searchbox button{font-size:10px}
+ .language-button{min-width:60px;padding:0 4px}
+}
+
+.language-button .globe-icon{font-size:17px;line-height:1}
+.language-menu button{justify-content:flex-start;padding:11px 13px}
+@media(max-width:520px){.language-button .globe-icon{font-size:16px}}
+
+.cart-panel{position:fixed;z-index:60;top:68px;right:max(12px,calc((100vw - 1100px)/2 + 12px));width:min(390px,calc(100vw - 20px));max-height:min(72vh,620px);display:flex;flex-direction:column;background:#fff;border:1px solid #f1d6ca;border-radius:16px;box-shadow:0 16px 45px #5a291d30;overflow:hidden}
+.cart-panel[hidden]{display:none}.cart-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f4e5df;color:#71301f}
+.cart-panel-head strong{font-size:16px}.cart-panel-head button{border:0;background:transparent;font-size:25px;color:#8b6a5e;cursor:pointer;line-height:1}
+.cart-items{padding:8px 14px;overflow:auto;min-height:45px}.cart-empty{text-align:center;color:#8c9aab;padding:24px 8px;font-size:13px}
+.cart-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f4e9e4}
+.cart-row img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#fff2ec}.cart-product-name{font-size:12px;line-height:1.35;color:#34445a;max-height:34px;overflow:hidden}
+.cart-product-price{font-size:12px;color:#d94b27;font-weight:800;margin-top:4px}.quantity-control{display:flex;align-items:center;gap:7px;margin-top:7px}
+.quantity-control button{width:24px;height:24px;border:1px solid #f1d2c5;border-radius:7px;background:#fff6f1;color:#c94725;font-weight:800;cursor:pointer}
+.quantity-control span{font-size:12px;min-width:12px;text-align:center}.remove-item{border:0;background:none;color:#9a8790;font-size:11px;text-decoration:underline;cursor:pointer;padding:4px}
+.cart-footer{padding:12px 14px 14px;border-top:1px solid #f4e5df;background:#fffaf7}.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:#67483d}
+.cart-total strong{font-size:18px;color:#d94b27}.checkout-button{width:100%;border:0;border-radius:10px;background:linear-gradient(135deg,#d83b24,#ff8148);color:white;padding:11px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.cart-panel{top:58px;right:8px;width:min(370px,calc(100vw - 16px));max-height:70vh}}
+
+.service-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(17,35,58,.56);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.service-modal-backdrop[hidden]{display:none}
+.service-modal{position:relative;width:min(430px,100%);max-height:92vh;overflow-y:auto;background:#fff;border-radius:20px;padding:24px 22px 22px;box-shadow:0 22px 70px rgba(25,42,65,.28);text-align:center;color:#71301f;animation:servicePop .18s ease-out}
+@keyframes servicePop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.service-modal-close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:#fff2ec;color:#8b6254;font-size:25px;line-height:1;cursor:pointer}
+.service-modal-icon{width:52px;height:52px;margin:0 auto 8px;border-radius:17px;background:#fff0e9;color:#e9562c;display:grid;place-items:center;font-size:26px}
+.service-modal h2{font-size:20px;margin:6px 0 4px;color:#71301f}
+.service-modal-subtitle{font-size:13px;color:#8793a3;margin:0 0 14px}
+.channel-stack{display:flex;flex-direction:column;gap:10px}
+.line-option{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 12px;border:1px solid #e7eee9;border-radius:14px;background:#fff;cursor:pointer;color:#25384c}
+.line-option:hover{border-color:#06c755;background:#f7fff9}
+.whatsapp-option{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 12px;border:1px solid #e4ece7;border-radius:14px;background:#fff;cursor:pointer;color:#25384c}
+.whatsapp-option:hover{border-color:#25d366;background:#f5fff8}
+.line-logo{width:45px;height:36px;flex:0 0 auto;border-radius:11px;background:#06c755;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:.3px}
+.line-logo.large{width:58px;height:46px;margin:0 auto 10px;font-size:14px}
+.whatsapp-logo{width:45px;height:36px;flex:0 0 auto;border-radius:11px;background:#25d366;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
+.line-option-copy{display:flex;flex-direction:column;gap:4px;flex:1}
+.line-option-copy strong{font-size:13px;line-height:1.4}
+.line-option-copy small{font-size:11px;color:#8a98a7}
+.line-option-arrow{font-size:25px;color:#06b85a}
+.whatsapp-arrow{font-size:25px;color:#25d366}
+.line-contact-modal{max-width:390px}
+.line-contact-content{display:grid;grid-template-columns:1fr;gap:12px;margin:0 auto 16px;max-width:260px}
+.qr-card{padding:12px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qr-slot{width:196px;height:196px;border:1.5px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:grid;place-items:center;overflow:hidden}
+.qr-slot img{width:100%;height:100%;object-fit:contain;display:block}
+.qr-card small{font-size:11px;color:#64748b}
+.line-id-panel{padding:13px 14px;border-radius:12px;background:#f4fff7;border:1px solid #d8f2df;display:flex;flex-direction:column;gap:6px}
+.line-id-label{font-size:11px;color:#0a9e4a;font-weight:800;letter-spacing:.5px}
+.line-id-value{font-size:16px;font-weight:900;color:#182b49;letter-spacing:.3px}
+.line-actions-row{display:flex;gap:8px;justify-content:center;margin-top:4px;flex-wrap:wrap}
+.copy-id-btn{border:1px solid #06c755;background:#fff;color:#0a9e4a;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;cursor:pointer}
+.copy-id-btn:hover{background:#eafff0}
+.add-line-link{display:inline-flex;align-items:center;background:#06c755;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;text-decoration:none}
+.service-done-button{width:100%;border:0;border-radius:11px;padding:11px;background:linear-gradient(135deg,#d83b24,#ff8148);color:#fff;font-weight:800;cursor:pointer;margin-top:4px}
+.unavailable-toast{position:fixed;z-index:140;left:50%;bottom:88px;transform:translateX(-50%);background:#182b49;color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 28px rgba(17,35,58,.28);white-space:nowrap}
+.unavailable-toast[hidden]{display:none}
+@media(max-width:420px){.service-modal{padding:22px 17px 18px}.qr-slot{width:175px;height:175px}}
+
+/* Alert Popup (Higher Z-Index above Login Modal) */
+.alert-modal-backdrop{z-index:160}
+.alert-modal-box{max-width:340px;padding:26px 22px 20px}
+.alert-modal-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#fef2f2;border:1px solid #fecaca;color:#dc2626;display:grid;place-items:center;font-size:26px;font-weight:900}
+.alert-modal-msg{font-size:16px;font-weight:800;color:#182b49;margin:6px 0 18px;line-height:1.45}
+
+/* Login & Register Tabs and Forms */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff3ed;padding:5px;border-radius:12px;margin-bottom:14px}
+.auth-tab{border:0;background:transparent;padding:9px;border-radius:9px;font-size:13px;font-weight:700;color:#8b6254;cursor:pointer;transition:all .15s}
+.auth-tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(113,48,31,.12)}
+.form-stack{display:flex;flex-direction:column;gap:11px;text-align:left}
+.form-stack[hidden]{display:none}
+.field-box{display:flex;flex-direction:column;gap:4px}
+.field-box label{font-size:12px;font-weight:700;color:#5c3a2e}
+.field-box input,.field-box select{height:40px;padding:0 12px;border:1px solid #ebd7cf;border-radius:11px;background:#fffaf8;color:var(--ink);font-size:13px;outline:none}
+.field-box input:focus,.field-box select:focus{border-color:var(--blue);background:#fff}
+.field-box input:disabled,.field-box input[readonly]{background:#f1f4f8;color:#6c7b8f;cursor:not-allowed}
+.form-error{font-size:12px;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:8px 10px;border-radius:9px;margin-bottom:10px;display:none}
+.form-error.show{display:block}
+.locked-banner{font-size:12px;font-weight:700;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;padding:8px 12px;border-radius:10px;margin-bottom:10px}
+.user-pill{font-size:12px;font-weight:700;color:var(--navy);background:#fff3ed;border:1px solid #f6d9ce;padding:5px 10px;border-radius:999px;white-space:nowrap}
+
+/* Personal Profile View */
+.profile-view{padding:16px}
+.profile-hero{background:linear-gradient(135deg,#c81e1e,#f05a28);color:#fff;border-radius:20px;padding:20px;box-shadow:0 12px 28px rgba(200,30,30,.2)}
+.profile-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-identity{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar-uploader{position:relative;width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #ffd875;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.avatar-uploader img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-placeholder{font-size:28px;line-height:1}
+.avatar-edit-badge{position:absolute;bottom:0;left:0;right:0;background:rgba(24,43,73,.78);color:#fff;font-size:9.5px;font-weight:700;text-align:center;padding:2px 0}
+.profile-phone-wrap{min-width:0}
+.profile-phone-caption{font-size:11px;opacity:.88;display:block;margin-bottom:2px}
+.profile-phone-bold{font-size:19px;font-weight:900;letter-spacing:.4px;display:block;overflow:hidden;text-overflow:ellipsis}
+.upload-photo-btn{margin-top:6px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+.upload-photo-btn:hover{background:rgba(255,255,255,.28)}
+.vip-pill{background:linear-gradient(135deg,#fff3b0,#f6c453);color:#6e3107;font-weight:900;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.wallet-strip{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:space-between}
+.wallet-label{font-size:12px;opacity:.92}
+.wallet-value{font-size:24px;font-weight:900;letter-spacing:.3px}
+
+.profile-menu-card{margin-top:14px;background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(23,61,112,.07);overflow:hidden}
+.profile-menu-btn{width:100%;border:0;background:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f2e8e4;cursor:pointer;text-align:left;color:var(--ink)}
+.profile-menu-btn:last-child{border-bottom:0}
+.profile-menu-btn:hover{background:#fff8f5}
+.profile-menu-left{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.profile-menu-ico{width:36px;height:36px;border-radius:10px;background:#fff0e9;color:var(--blue);display:grid;place-items:center;font-size:17px;flex:0 0 36px}
+.profile-menu-arrow{font-size:21px;color:#9aa8ba}
+
+.logout-danger-btn{margin-top:18px;width:100%;border:0;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;font-size:14px;font-weight:800;padding:13px;border-radius:14px;cursor:pointer;box-shadow:0 8px 20px rgba(185,28,28,.25)}
+.logout-danger-btn:hover{background:linear-gradient(135deg,#b91c1c,#991b1b)}
+
+.history-box{max-height:240px;overflow:auto;text-align:left;margin-bottom:14px}
+.history-empty{text-align:center;color:#8c9aab;padding:22px 10px;font-size:13px;background:#f8fafc;border-radius:12px}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #f2e8e4;border-radius:11px;margin-bottom:8px;font-size:12px}
+.processing-spinner{width:46px;height:46px;margin:8px auto 12px;border:4px solid #ffe4d9;border-top-color:#f05a28;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info-body-copy{font-size:13px;line-height:1.65;color:#475569;text-align:left;background:#f8fafc;border:1px solid #e6edf5;border-radius:12px;padding:14px;margin-bottom:14px}
+
+/* Admin Dashboard View */
+.admin-dashboard{min-height:100vh;background:#f1f5f9;color:#1e293b}
+.admin-topbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(15,23,42,.18)}
+.admin-brand{display:flex;align-items:center;gap:11px}
+.admin-badge{background:linear-gradient(135deg,#f05a28,#ef4444);color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.admin-title{font-size:17px;font-weight:900;margin:0}
+.admin-top-actions{display:flex;align-items:center;gap:8px}
+.admin-btn-outline{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:7px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.admin-btn-outline:hover{background:rgba(255,255,255,.2)}
+.admin-btn-logout{border:0;background:#dc2626;color:#fff;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.admin-btn-logout:hover{background:#b91c1c}
+.admin-container{max-width:1200px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.admin-sidebar{position:sticky;top:74px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 4px 16px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:4px}
+.admin-nav-btn{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:11px 13px;border-radius:11px;font-size:13.5px;font-weight:800;color:#334155;cursor:pointer;text-align:left;transition:all .15s}
+.admin-nav-btn:hover{background:#f8fafc}
+.admin-nav-btn.active{background:linear-gradient(135deg,#fff1eb,#ffe4d6);color:#d83b24}
+.admin-main{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.06);min-width:0}
+.admin-main[hidden]{display:none}
+.admin-panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+.admin-panel-head h2{margin:0;font-size:19px;color:#0f172a}
+.admin-search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-search-input{height:38px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;min-width:220px;outline:none}
+.admin-search-input:focus{border-color:#f05a28}
+.admin-add-btn{height:38px;border:0;background:linear-gradient(135deg,#f05a28,#d83b24);color:#fff;padding:0 14px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.admin-stat-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px}
+.admin-stat-label{font-size:12px;color:#64748b;font-weight:700}
+.admin-stat-val{font-size:22px;font-weight:900;color:#0f172a;margin-top:4px}
+.admin-table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:14px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.admin-table th{background:#f8fafc;color:#475569;font-weight:800;padding:12px 14px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.admin-table td{padding:12px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-table tr:hover td{background:#fffaf7}
+.status-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.status-chip.locked{background:#dcfce7;color:#15803d}
+.status-chip.unlocked{background:#fef3c7;color:#b45309}
+.admin-action-group{display:flex;gap:6px;flex-wrap:wrap}
+.btn-edit-member{border:1px solid #cbd5e1;background:#fff;color:#1e293b;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-edit-member:hover{border-color:#f05a28;color:#f05a28;background:#fff7ed}
+.btn-del-member{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-del-member:hover{background:#fee2e2}
+.grid-2-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-form-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:18px}
+.admin-form-card h3{margin:0 0 12px;font-size:15px;color:#0f172a}
+.banner-preview-box{margin-top:12px;height:170px;border-radius:14px;border:1.5px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.banner-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-preview{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#f1f5f9;border:1px solid #e2e8f0}
+@media(max-width:768px){
+ .admin-container{grid-template-columns:1fr;padding:12px}
+ .admin-sidebar{position:static;flex-direction:row;overflow-x:auto;padding:8px}
+ .admin-nav-btn{width:auto;white-space:nowrap;padding:9px 12px;font-size:12.5px}
+ .admin-stats{grid-template-columns:1fr}
+ .grid-2-col{grid-template-columns:1fr}
+}
+</style></head><body>
+
+<!-- Storefront Wrapper -->
+<div class="page" id="storefrontPage">
+<header class="topbar">
+<div class="brand" aria-label="pingpingshop">
+  <svg viewBox="0 0 120 120" role="img" aria-label="PingpingShop Chinese Logo">
+    <defs>
+      <linearGradient id="pingBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#c81e1e"/>
+        <stop offset="100%" stop-color="#ef5a28"/>
+      </linearGradient>
+      <linearGradient id="pingGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff3b0"/>
+        <stop offset="55%" stop-color="#f6c453"/>
+        <stop offset="100%" stop-color="#d99216"/>
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="114" height="114" rx="28" fill="url(#pingBg)" stroke="url(#pingGold)" stroke-width="5"/>
+    <rect x="11" y="11" width="98" height="98" rx="21" fill="none" stroke="#ffd875" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <path d="M40 24c4-4 10-4 14 0 4-3 10-3 14 0 4-3 9 1 8 6-4 3-10 3-14 0-4 3-10 3-14 0-4 3-9-1-8-6z" fill="url(#pingGold)" opacity=".9"/>
+    <text x="60" y="64" text-anchor="middle" fill="url(#pingGold)" font-size="34" font-weight="900" letter-spacing="2" font-family="'Noto Sans SC','PingFang SC',Arial,sans-serif">平平</text>
+    <text x="60" y="88" text-anchor="middle" fill="#fff7d6" font-size="13.5" font-weight="800" letter-spacing=".4" font-family="Arial,sans-serif">PingpingShop</text>
+  </svg>
+</div>
+<div class="searchbox"><span class="search-symbol">⌕</span><input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="ค้นหาสินค้า เช่น เคส vivo, เสื้อผ้า, เครื่องใช้ไฟฟ้า"><button id="searchBtn" data-i18n="search">ค้นหา</button></div>
+<div class="language-wrap">
+  <button class="language-button" id="languageButton" aria-expanded="false" aria-label="เปลี่ยนภาษา" data-i18n-aria-label="changeLanguage">
+    <span class="globe-icon" aria-hidden="true">🌐</span><span id="languageLabel">ไทย</span><span class="language-chevron">⌄</span>
+  </button>
+  <div class="language-menu" id="languageMenu" hidden>
+    <button type="button" data-lang="th">ไทย</button>
+    <button type="button" data-lang="lo">ລາວ</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
+</div>
+<span class="user-pill" id="userBadge" hidden></span>
+<button class="top-action" id="cartToggle" aria-label="เปิดตะกร้าสินค้า" data-i18n-aria-label="openCart" aria-expanded="false">🛒<span class="cart-count" id="cartCount">0</span></button>
+</header>
+<div class="cart-panel" id="cartPanel" hidden>
+  <div class="cart-panel-head"><strong data-i18n="cartTitle">ตะกร้าสินค้า</strong><button type="button" id="closeCart" aria-label="ปิด" data-i18n-aria-label="close">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer"><div class="cart-total"><span data-i18n="totalLabel">รวมทั้งหมด</span><strong id="cartTotal">฿0</strong></div><button type="button" class="checkout-button" id="checkoutButton" data-i18n="checkout">ดำเนินการสั่งซื้อ</button></div>
+</div>
+
+<div id="shopView">
+  <section class="branding-space" id="storeBannerBox" aria-label="พื้นที่สำหรับแบนเนอร์แบรนด์หรือโปรโมชั่น" data-i18n-aria-label="bannerArea">
+    <img id="storeBannerImg" alt="Promotion Banner" hidden>
+    <span class="glass-ad-text" id="storeBannerText" data-i18n="adPlaceholder">รอลงโฆษณา</span>
+  </section>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-category="all" data-i18n="all">ทั้งหมด</button>
+    <button class="tab" data-category="fashion" data-i18n="fashion">แฟชั่น</button>
+    <button class="tab" data-category="electronics" data-i18n="electronics">อิเล็กทรอนิกส์</button>
+    <button class="tab" data-category="appliances" data-i18n="appliances">เครื่องใช้ไฟฟ้า</button>
+    <button class="tab" data-category="homeGarden" data-i18n="homeGarden">บ้านและสวน</button>
+    <button class="tab" data-category="beauty" data-i18n="beauty">ความงาม</button>
+    <button class="tab" data-category="sports" data-i18n="sports">กีฬา</button>
+  </nav>
+  <div class="section-head"><h2 data-i18n="recommended">สินค้าแนะนำสำหรับคุณ</h2><span id="resultCount">20 รายการ</span></div><main class="product-grid" id="products"></main>
+</div>
+
+<!-- Personal Account View -->
+<section id="profileView" class="profile-view" hidden>
+  <div class="profile-hero">
+    <div class="profile-hero-top">
+      <div class="profile-identity">
+        <div class="avatar-uploader" id="avatarTrigger" title="อัปโหลดรูปภาพ">
+          <img id="profileAvatarImg" alt="Avatar" hidden>
+          <span class="avatar-placeholder" id="profileAvatarFallback">👤</span>
+          <span class="avatar-edit-badge" data-i18n="uploadPhotoShort">อัปโหลด</span>
+        </div>
+        <input type="file" id="avatarFileInput" accept="image/*" hidden>
+        <div class="profile-phone-wrap">
+          <span class="profile-phone-caption" data-i18n="userLabel">User</span>
+          <strong class="profile-phone-bold" id="profilePhoneBold">-</strong>
+          <button type="button" class="upload-photo-btn" id="uploadPhotoBtn" data-i18n="uploadPhotoBtn">อัปโหลดรูปภาพ</button>
+        </div>
+      </div>
+      <span class="vip-pill" id="profileVipBadge">VIP 0</span>
+    </div>
+    <div class="wallet-strip">
+      <span class="wallet-label" data-i18n="balanceLabel">ยอดเงิน</span>
+      <span class="wallet-value" id="profileBalance">0.00</span>
+    </div>
+  </div>
+
+  <div class="profile-menu-card">
+    <button type="button" class="profile-menu-btn" id="menuPersonalInfo">
+      <span class="profile-menu-left"><span class="profile-menu-ico">👤</span><span data-i18n="menuAccountInfo">ข้อมูลส่วนตัว</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+    <button type="button" class="profile-menu-btn" id="menuTopup">
+      <span class="profile-menu-left"><span class="profile-menu-ico">💳</span><span data-i18n="menuTopup">เติมเงิน</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+    <button type="button" class="profile-menu-btn" id="menuWithdraw">
+      <span class="profile-menu-left"><span class="profile-menu-ico">💸</span><span data-i18n="menuWithdraw">ถอนเงิน</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+    <button type="button" class="profile-menu-btn" id="menuWithdrawHistory">
+      <span class="profile-menu-left"><span class="profile-menu-ico">📜</span><span data-i18n="menuWithdrawHistory">ประวัติการถอนเงิน</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+    <button type="button" class="profile-menu-btn" id="menuHelp">
+      <span class="profile-menu-left"><span class="profile-menu-ico">❓</span><span data-i18n="menuHelp">ช่วยเหลือ</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+    <button type="button" class="profile-menu-btn" id="menuAbout">
+      <span class="profile-menu-left"><span class="profile-menu-ico">ℹ️</span><span data-i18n="menuAbout">เกี่ยวกับ</span></span>
+      <span class="profile-menu-arrow">›</span>
+    </button>
+  </div>
+
+  <button type="button" class="logout-danger-btn" id="logoutBtn" data-i18n="logout">ออกจากระบบ</button>
+</section>
+
+<nav class="bottom-nav">
+<a class="nav-item active" href="#" id="homeNav"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">หน้าหลัก</span></a>
+<a class="nav-item" href="#" id="ordersNav"><svg viewBox="0 0 24 24"><path d="M7 3h10l3 4v14H4V7zM4 7h16M9 12h6m-6 4h6"/></svg><span data-i18n="orders">ออเดอร์</span></a>
+<a class="nav-item" href="#" id="serviceNav"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13H3v5h4v-5zm16 0h1v5h-4v-5zM8 20h8"/></svg><span data-i18n="service">ศูนย์บริการ</span></a>
+<a class="nav-item" href="#" id="accountNav"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><span data-i18n="account">บัญชี</span></a></nav>
+</div>
+
+<!-- Admin Dashboard Page -->
+<div class="admin-dashboard" id="adminDashboard" hidden>
+  <header class="admin-topbar">
+    <div class="admin-brand">
+      <span class="admin-badge">ADMIN</span>
+      <h1 class="admin-title">แดชบอร์ดจัดการระบบ pingpingshop</h1>
+    </div>
+    <div class="admin-top-actions">
+      <button type="button" class="admin-btn-outline" id="adminViewStoreBtn">ดูหน้าเว็บลูกค้า</button>
+      <button type="button" class="admin-btn-logout" id="adminLogoutBtn">ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <div class="admin-container">
+    <aside class="admin-sidebar" aria-label="เมนูแดชบอร์ดแอดมิน">
+      <button type="button" class="admin-nav-btn active" data-admin-section="members">
+        <span>👥</span>
+        <span>1. จัดการสมาชิก</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="deposit">
+        <span>💰</span>
+        <span>2. ฝากเงิน</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="withdraw">
+        <span>💸</span>
+        <span>3. ถอนเงิน</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="orders">
+        <span>📦</span>
+        <span>4. รายการสั่งซื้อ</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="banner">
+        <span>🖼️</span>
+        <span>5. แบนเนอร์/โปรหน้าเว็บ</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="addProduct">
+        <span>➕</span>
+        <span>6. add สินค้าเข้าหน้าเว็บ</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-admin-section="mission">
+        <span>🎯</span>
+        <span>7. สินค้าภารกิจ</span>
+      </button>
+    </aside>
+
+    <!-- 1. จัดการสมาชิก -->
+    <main class="admin-main" id="adminSection-members">
+      <div class="admin-panel-head">
+        <h2>1. จัดการสมาชิก</h2>
+        <div class="admin-search-row">
+          <input type="text" class="admin-search-input" id="adminMemberSearch" placeholder="ค้นหายูสเซอร์, เบอร์โทร, ชื่อ, อีเมล, เลขบัญชี...">
+          <button type="button" class="admin-add-btn" id="adminOpenAddMemberBtn">+ เพิ่มสมาชิกใหม่</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">สมาชิกทั้งหมด</div>
+          <div class="admin-stat-val" id="statTotalMembers">0</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">ยอดเงินรวมในระบบ</div>
+          <div class="admin-stat-val" id="statTotalBalance">0.00</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">ยืนยันบัญชีธนาคารแล้ว</div>
+          <div class="admin-stat-val" id="statVerifiedMembers">0</div>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ยูสเซอร์ / เบอร์โทร</th>
+              <th>ชื่อ - นามสกุล</th>
+              <th>บัญชีธนาคาร / เลขบัญชี</th>
+              <th>ยอดเงิน</th>
+              <th>ระดับ VIP</th>
+              <th>สถานะข้อมูล</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="adminMembersTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 2. ฝากเงิน -->
+    <main class="admin-main" id="adminSection-deposit" hidden>
+      <div class="admin-panel-head">
+        <h2>2. ฝากเงิน</h2>
+      </div>
+      <div class="admin-form-card">
+        <h3>เติมยอดเงินเข้ากระเป๋าสมาชิก</h3>
+        <div class="form-error" id="depositError"></div>
+        <form class="form-stack" id="adminDepositForm">
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="depUserSelect">เลือกยูสเซอร์สมาชิก</label>
+              <select id="depUserSelect" required></select>
+            </div>
+            <div class="field-box">
+              <label for="depAmountInput">จำนวนเงินที่ฝาก</label>
+              <input type="number" id="depAmountInput" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+          </div>
+          <div class="field-box">
+            <label for="depNoteInput">หมายเหตุ (ถ้ามี)</label>
+            <input type="text" id="depNoteInput" placeholder="เช่น เติมเงินผ่านแอดมิน / โบนัส">
+          </div>
+          <button type="submit" class="admin-add-btn" style="width:fit-content">ยืนยันการฝากเงิน</button>
+        </form>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>ยูสเซอร์</th>
+              <th>ยอดฝาก</th>
+              <th>หมายเหตุ</th>
+            </tr>
+          </thead>
+          <tbody id="adminDepositLogsTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 3. ถอนเงิน -->
+    <main class="admin-main" id="adminSection-withdraw" hidden>
+      <div class="admin-panel-head">
+        <h2>3. ถอนเงิน</h2>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>เวลา</th>
+              <th>ยูสเซอร์</th>
+              <th>บัญชีรับเงิน</th>
+              <th>ยอดถอน</th>
+              <th>สถานะ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="adminWithdrawsTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 4. รายการสั่งซื้อ -->
+    <main class="admin-main" id="adminSection-orders" hidden>
+      <div class="admin-panel-head">
+        <h2>4. รายการสั่งซื้อ</h2>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>เลขออเดอร์</th>
+              <th>เวลา</th>
+              <th>ยูสเซอร์</th>
+              <th>รายการสินค้า</th>
+              <th>ยอดรวม</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 5. แบนเนอร์/โปรหน้าเว็บ -->
+    <main class="admin-main" id="adminSection-banner" hidden>
+      <div class="admin-panel-head">
+        <h2>5. แบนเนอร์/โปรหน้าเว็บ</h2>
+      </div>
+      <div class="admin-form-card">
+        <h3>ตั้งค่าแบนเนอร์หรือข้อความโปรโมชั่นหน้าหลัก</h3>
+        <form class="form-stack" id="adminBannerForm">
+          <div class="field-box">
+            <label for="bannerTextInput">ข้อความโปรโมชั่น / แบนเนอร์</label>
+            <input type="text" id="bannerTextInput" placeholder="เช่น รอลงโฆษณา หรือ โปรโมชั่นพิเศษลดสูงสุด 50%">
+          </div>
+          <div class="field-box">
+            <label for="bannerImageUrlInput">ลิงก์รูปภาพแบนเนอร์ (URL หรืออัปโหลดไฟล์)</label>
+            <input type="text" id="bannerImageUrlInput" placeholder="https://...">
+          </div>
+          <div class="field-box">
+            <label for="bannerImageFileInput">อัปโหลดไฟล์รูปภาพแบนเนอร์</label>
+            <input type="file" id="bannerImageFileInput" accept="image/*">
+          </div>
+          <div class="banner-preview-box" id="bannerPreviewBox">
+            <img id="bannerPreviewImg" alt="Banner Preview" hidden>
+            <span id="bannerPreviewText" class="glass-ad-text">รอลงโฆษณา</span>
+          </div>
+          <div class="admin-action-group" style="margin-top:4px">
+            <button type="submit" class="admin-add-btn">บันทึกแบนเนอร์หน้าเว็บ</button>
+            <button type="button" class="btn-edit-member" id="resetBannerBtn" style="height:38px;padding:0 14px">รีเซ็ตเป็นค่าเริ่มต้น</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- 6. add สินค้าเข้าหน้าเว็บ -->
+    <main class="admin-main" id="adminSection-addProduct" hidden>
+      <div class="admin-panel-head">
+        <h2>6. add สินค้าเข้าหน้าเว็บ</h2>
+      </div>
+      <div class="admin-form-card">
+        <h3>เพิ่มสินค้าใหม่เข้าสู่หน้าร้านค้า</h3>
+        <div class="form-error" id="addProductError"></div>
+        <form class="form-stack" id="adminAddProductForm">
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="npNameTh">ชื่อสินค้า (ไทย)</label>
+              <input type="text" id="npNameTh" placeholder="ชื่อสินค้าภาษาไทย" required>
+            </div>
+            <div class="field-box">
+              <label for="npNameEn">ชื่อสินค้า (English)</label>
+              <input type="text" id="npNameEn" placeholder="Product name in English">
+            </div>
+          </div>
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="npCat">หมวดหมู่</label>
+              <select id="npCat">
+                <option value="fashion">แฟชั่น</option>
+                <option value="electronics">อิเล็กทรอนิกส์</option>
+                <option value="appliances">เครื่องใช้ไฟฟ้า</option>
+                <option value="homeGarden">บ้านและสวน</option>
+                <option value="beauty">ความงาม</option>
+                <option value="sports">กีฬา</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="npImg">ลิงก์รูปภาพ หรือ Unsplash ID</label>
+              <input type="text" id="npImg" placeholder="https://... หรือ photo-1505740420928-5e560c06d30e">
+            </div>
+          </div>
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="npPrice">ราคาขาย (฿)</label>
+              <input type="number" id="npPrice" min="1" step="1" placeholder="299" required>
+            </div>
+            <div class="field-box">
+              <label for="npOldPrice">ราคาเดิม (฿)</label>
+              <input type="number" id="npOldPrice" min="0" step="1" placeholder="590">
+            </div>
+          </div>
+          <button type="submit" class="admin-add-btn" style="width:fit-content">+ add สินค้าเข้าหน้าเว็บ</button>
+        </form>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>รูป</th>
+              <th>ชื่อสินค้า</th>
+              <th>หมวดหมู่</th>
+              <th>ราคา</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 7. สินค้าภารกิจ -->
+    <main class="admin-main" id="adminSection-mission" hidden>
+      <div class="admin-panel-head">
+        <h2>7. สินค้าภารกิจ</h2>
+      </div>
+      <div class="admin-form-card">
+        <h3>สร้างสินค้าภารกิจพิเศษ</h3>
+        <div class="form-error" id="missionProductError"></div>
+        <form class="form-stack" id="adminMissionForm">
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="mpName">ชื่อสินค้าภารกิจ</label>
+              <input type="text" id="mpName" placeholder="เช่น ภารกิจ VIP เซ็ตสินค้าพรีเมียม" required>
+            </div>
+            <div class="field-box">
+              <label for="mpReward">โบนัส / ค่าคอมมิชชันภารกิจ (฿)</label>
+              <input type="number" id="mpReward" min="0" step="0.01" placeholder="50.00" required>
+            </div>
+          </div>
+          <div class="grid-2-col">
+            <div class="field-box">
+              <label for="mpPrice">ราคาสินค้าภารกิจ (฿)</label>
+              <input type="number" id="mpPrice" min="1" step="1" placeholder="999" required>
+            </div>
+            <div class="field-box">
+              <label for="mpCat">หมวดหมู่</label>
+              <select id="mpCat">
+                <option value="electronics">อิเล็กทรอนิกส์</option>
+                <option value="fashion">แฟชั่น</option>
+                <option value="appliances">เครื่องใช้ไฟฟ้า</option>
+                <option value="homeGarden">บ้านและสวน</option>
+                <option value="beauty">ความงาม</option>
+                <option value="sports">กีฬา</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="admin-add-btn" style="width:fit-content">+ เพิ่มสินค้าภารกิจ</button>
+        </form>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ชื่อสินค้าภารกิจ</th>
+              <th>ราคา</th>
+              <th>โบนัสภารกิจ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="adminMissionTbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Admin Edit / Add Member Modal -->
+<div class="service-modal-backdrop" id="adminMemberModal" hidden>
+  <section class="service-modal" style="max-width:480px" role="dialog" aria-modal="true" aria-labelledby="adminMemberModalTitle">
+    <button class="service-modal-close" type="button" data-close-modal="adminMemberModal" aria-label="ปิด">×</button>
+    <div class="service-modal-icon">🛠️</div>
+    <h2 id="adminMemberModalTitle">แก้ไขข้อมูลสมาชิก</h2>
+    <p class="service-modal-subtitle" id="adminMemberModalSub">จัดการยอดเงิน ระดับ VIP และข้อมูลบัญชีของสมาชิก</p>
+    <div class="form-error" id="adminMemberError"></div>
+    <form class="form-stack" id="adminMemberForm">
+      <input type="hidden" id="amOriginalPhone">
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amPhone">ยูสเซอร์</label>
+          <input type="text" id="amPhone" required>
+        </div>
+        <div class="field-box">
+          <label for="amPassword">พาสเวิร์ด</label>
+          <input type="text" id="amPassword" required>
+        </div>
+      </div>
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amMobile">เบอร์โทรศัพท์</label>
+          <input type="tel" id="amMobile" placeholder="เบอร์โทรศัพท์">
+        </div>
+        <div class="field-box">
+          <label for="amEmail">อีเมล</label>
+          <input type="email" id="amEmail" placeholder="example@mail.com">
+        </div>
+      </div>
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amReferral">รหัสแนะนำ</label>
+          <input type="text" id="amReferral" placeholder="-">
+        </div>
+        <div class="field-box">
+          <label for="amVip">ระดับ VIP</label>
+          <select id="amVip">
+            <option value="0">VIP 0</option>
+            <option value="1">VIP 1</option>
+            <option value="2">VIP 2</option>
+            <option value="3">VIP 3</option>
+            <option value="4">VIP 4</option>
+            <option value="5">VIP 5</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amBalance">ยอดเงินคงเหลือ</label>
+          <input type="number" id="amBalance" step="0.01" min="0" required>
+        </div>
+        <div class="field-box">
+          <label for="amLocked">สถานะการล็อกข้อมูลส่วนตัว</label>
+          <select id="amLocked">
+            <option value="false">ปลดล็อก (สมาชิกแก้ไขเองได้)</option>
+            <option value="true">ล็อกแล้ว (ยืนยันข้อมูลแล้ว)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amFirstName">ชื่อ</label>
+          <input type="text" id="amFirstName" placeholder="ชื่อจริง">
+        </div>
+        <div class="field-box">
+          <label for="amLastName">นามสกุล</label>
+          <input type="text" id="amLastName" placeholder="นามสกุล">
+        </div>
+      </div>
+      <div class="grid-2-col">
+        <div class="field-box">
+          <label for="amBankName">บัญชีธนาคาร</label>
+          <input type="text" id="amBankName" placeholder="ชื่อธนาคาร">
+        </div>
+        <div class="field-box">
+          <label for="amBankAccount">เลขบัญชีธนาคาร</label>
+          <input type="text" id="amBankAccount" placeholder="เลขบัญชีธนาคาร">
+        </div>
+      </div>
+      <button type="submit" class="service-done-button">บันทึกข้อมูลสมาชิก</button>
+    </form>
+  </section>
+</div>
+
+<!-- Mandatory Login & Register Popup -->
+<div class="service-modal-backdrop" id="loginModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="service-modal-icon">🔐</div>
+    <h2 id="loginModalTitle" data-i18n="loginTitle">เข้าสู่ระบบ</h2>
+    <p class="service-modal-subtitle" data-i18n="loginRequiredHint">กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนเข้าใช้งานหน้าอื่นๆ</p>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLoginBtn" data-i18n="loginTab">เข้าสู่ระบบ</button>
+      <button type="button" class="auth-tab" id="tabRegisterBtn" data-i18n="registerTab">สมัครสมาชิก</button>
+    </div>
+    <div class="form-error" id="loginError"></div>
+    <form class="form-stack" id="loginForm">
+      <div class="field-box">
+        <label for="loginPhone" data-i18n="usernameLabel">ชื่อผู้ใช้</label>
+        <input type="text" id="loginPhone" data-i18n-placeholder="usernamePlaceholder" placeholder="กรอกชื่อผู้ใช้" autocomplete="username" required>
+      </div>
+      <div class="field-box">
+        <label for="loginPassword" data-i18n="passwordLabel">พาสเวิร์ด</label>
+        <input type="password" id="loginPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="กรอกพาสเวิร์ด" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="service-done-button" data-i18n="loginSubmit">เข้าสู่ระบบ</button>
+    </form>
+    <form class="form-stack" id="registerForm" hidden>
+      <div class="field-box">
+        <label for="regUsername" data-i18n="regUsernameLabel">ยูสเซอร์</label>
+        <input type="text" id="regUsername" data-i18n-placeholder="regUsernamePlaceholder" placeholder="กรอกยูสเซอร์" autocomplete="username" required>
+      </div>
+      <div class="field-box">
+        <label for="regPassword" data-i18n="passwordLabel">พาสเวิร์ด</label>
+        <input type="password" id="regPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="กรอกพาสเวิร์ด" autocomplete="new-password" required>
+      </div>
+      <div class="field-box">
+        <label for="regPhone" data-i18n="phoneLabel">เบอร์โทรศัพท์</label>
+        <input type="tel" id="regPhone" data-i18n-placeholder="phonePlaceholder" placeholder="กรอกเบอร์โทรศัพท์" autocomplete="tel" required>
+      </div>
+      <div class="field-box">
+        <label for="regEmail" data-i18n="emailLabel">อีเมล</label>
+        <input type="email" id="regEmail" data-i18n-placeholder="emailPlaceholder" placeholder="กรอกอีเมล" autocomplete="email" required>
+      </div>
+      <div class="field-box">
+        <label for="regReferral" data-i18n="referralLabel">รหัสแนะนำ</label>
+        <input type="text" id="regReferral" data-i18n-placeholder="referralPlaceholder" placeholder="กรอกรหัสแนะนำ (ถ้ามี)">
+      </div>
+      <button type="submit" class="service-done-button" data-i18n="registerSubmit">สมัครสมาชิก</button>
+    </form>
+  </section>
+</div>
+
+<!-- Account Not Found Alert Popup -->
+<div class="service-modal-backdrop alert-modal-backdrop" id="accountAlertModal" hidden>
+  <section class="service-modal alert-modal-box" role="alertdialog" aria-modal="true" aria-labelledby="accountAlertTitle">
+    <div class="alert-modal-icon">!</div>
+    <h2 id="accountAlertTitle" data-i18n="alertNoticeTitle">แจ้งเตือน</h2>
+    <p class="alert-modal-msg" id="accountAlertMessage" data-i18n="errUserNotFound">ไม่พบบัญชีดังกล่าว</p>
+    <button type="button" class="service-done-button" id="closeAccountAlertBtn" data-i18n="okBtn">ตกลง</button>
+  </section>
+</div>
+
+<!-- 1. Personal Info Modal -->
+<div class="service-modal-backdrop" id="personalInfoModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="personalInfoTitle">
+    <button class="service-modal-close" type="button" data-close-modal="personalInfoModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">👤</div>
+    <h2 id="personalInfoTitle" data-i18n="personalInfoTitle">ข้อมูลส่วนตัว</h2>
+    <p class="service-modal-subtitle" data-i18n="personalInfoSub">ตรวจสอบและกรอกข้อมูลส่วนตัวให้ครบถ้วนแล้วกดยืนยัน</p>
+    <div class="locked-banner" id="personalLockedBanner" hidden data-i18n="personalLockedMsg">ยืนยันข้อมูลครบถ้วนแล้ว ไม่สามารถแก้ไขข้อมูลทุกอย่างได้อีก</div>
+    <div class="form-error" id="personalInfoError"></div>
+    <form class="form-stack" id="personalInfoForm">
+      <div class="field-box">
+        <label for="piUsername" data-i18n="regUsernameLabel">ยูสเซอร์</label>
+        <input type="text" id="piUsername" readonly disabled>
+      </div>
+      <div class="field-box">
+        <label for="piEmail" data-i18n="emailLabel">อีเมล</label>
+        <input type="email" id="piEmail" data-i18n-placeholder="emailPlaceholder" placeholder="กรอกอีเมล" required>
+      </div>
+      <div class="field-box">
+        <label for="piPhone" data-i18n="phoneLabel">เบอร์โทรศัพท์</label>
+        <input type="tel" id="piPhone" data-i18n-placeholder="phonePlaceholder" placeholder="กรอกเบอร์โทรศัพท์" required>
+      </div>
+      <div class="field-box">
+        <label for="piFirstName" data-i18n="firstNameLabel">ชื่อ</label>
+        <input type="text" id="piFirstName" data-i18n-placeholder="firstNamePlaceholder" placeholder="กรอกชื่อ" required>
+      </div>
+      <div class="field-box">
+        <label for="piLastName" data-i18n="lastNameLabel">นามสกุล</label>
+        <input type="text" id="piLastName" data-i18n-placeholder="lastNamePlaceholder" placeholder="กรอกนามสกุล" required>
+      </div>
+      <div class="field-box">
+        <label for="piBankName" data-i18n="bankNameLabel">บัญชีธนาคาร</label>
+        <input type="text" id="piBankName" data-i18n-placeholder="bankNamePlaceholder" placeholder="กรอกบัญชีธนาคาร" required>
+      </div>
+      <div class="field-box">
+        <label for="piBankAccount" data-i18n="bankAccountLabel">เลขบัญชีธนาคาร</label>
+        <input type="text" id="piBankAccount" data-i18n-placeholder="bankAccountPlaceholder" placeholder="กรอกเลขบัญชีธนาคาร" required>
+      </div>
+      <div class="field-box">
+        <label for="piReferral" data-i18n="referralLabel">รหัสแนะนำ</label>
+        <input type="text" id="piReferral" data-i18n-placeholder="referralPlaceholder" placeholder="กรอกรหัสแนะนำ (ถ้ามี)">
+      </div>
+      <button type="submit" class="service-done-button" id="confirmPersonalInfoBtn" data-i18n="confirmBtn">ยืนยัน</button>
+    </form>
+  </section>
+</div>
+
+<!-- 2. Topup -> Contact Service Modal -->
+<div class="service-modal-backdrop" id="topupModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="topupModalTitle">
+    <button class="service-modal-close" type="button" data-close-modal="topupModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">💳</div>
+    <h2 id="topupModalTitle" data-i18n="contactServiceTitle">ติดต่อศูนย์บริการ</h2>
+    <p class="service-modal-subtitle" data-i18n="topupContactDesc">หากต้องการเติมเงิน กรุณาติดต่อศูนย์บริการผ่านช่องทางด้านล่าง</p>
+    <button type="button" class="line-option" id="topupOpenLineBtn">
+      <span class="line-logo">LINE</span>
+      <span class="line-option-copy"><strong data-i18n="contactLine">ติดต่อฝ่ายบริการผ่านทาง LINE</strong><small data-i18n="lineHint">LINE ID: @978irvfq • แตะเพื่อดูข้อมูลติดต่อ</small></span>
+      <span class="line-option-arrow">›</span>
+    </button>
+    <button type="button" class="service-done-button" data-close-modal="topupModal" data-i18n="close" style="margin-top:12px">ปิด</button>
+  </section>
+</div>
+
+<!-- 3. Withdraw Modal -->
+<div class="service-modal-backdrop" id="withdrawModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="withdrawModalTitle">
+    <button class="service-modal-close" type="button" data-close-modal="withdrawModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">💸</div>
+    <h2 id="withdrawModalTitle" data-i18n="menuWithdraw">ถอนเงิน</h2>
+    <p class="service-modal-subtitle" id="withdrawBalanceHint">ยอดเงิน 0.00</p>
+    <div class="form-error" id="withdrawError"></div>
+    <form class="form-stack" id="withdrawForm">
+      <div class="field-box">
+        <label for="withdrawAmountInput" data-i18n="withdrawAmountLabel">ยอดเงินที่ต้องการถอน</label>
+        <input type="number" id="withdrawAmountInput" step="0.01" min="0.01" placeholder="0.00" required>
+      </div>
+      <button type="submit" class="service-done-button" data-i18n="confirmWithdrawBtn">ยืนยันถอนเงิน</button>
+    </form>
+  </section>
+</div>
+
+<!-- Processing 3s Auto-Close Popup -->
+<div class="service-modal-backdrop" id="processingModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="processingTitle">
+    <div class="processing-spinner"></div>
+    <h2 id="processingTitle" data-i18n="processingText">กำลังดำเนินการ</h2>
+    <p class="service-modal-subtitle" data-i18n="processingWait">ระบบกำลังทำรายการ จะปิดอัตโนมัติใน 3 วินาที</p>
+  </section>
+</div>
+
+<!-- 4. Withdraw History Modal -->
+<div class="service-modal-backdrop" id="withdrawHistoryModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="withdrawHistoryTitle">
+    <button class="service-modal-close" type="button" data-close-modal="withdrawHistoryModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">📜</div>
+    <h2 id="withdrawHistoryTitle" data-i18n="menuWithdrawHistory">ประวัติการถอนเงิน</h2>
+    <p class="service-modal-subtitle" data-i18n="withdrawHistorySub">รายการถอนเงินทั้งหมดของคุณ</p>
+    <div class="history-box" id="withdrawHistoryList"></div>
+    <button type="button" class="service-done-button" data-close-modal="withdrawHistoryModal" data-i18n="close">ปิด</button>
+  </section>
+</div>
+
+<!-- 5. Help Modal -->
+<div class="service-modal-backdrop" id="helpModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <button class="service-modal-close" type="button" data-close-modal="helpModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">❓</div>
+    <h2 id="helpModalTitle" data-i18n="menuHelp">ช่วยเหลือ</h2>
+    <p class="service-modal-subtitle" data-i18n="helpSub">คำแนะนำการใช้งานและติดต่อเจ้าหน้าที่</p>
+    <div class="info-body-copy" data-i18n="helpBody">
+      • กรอกข้อมูลส่วนตัวให้ครบถ้วนและกดยืนยันเพื่อผูกบัญชีรับเงิน<br>
+      • หากต้องการเติมเงินหรือสอบถามปัญหา สามารถติดต่อศูนย์บริการผ่าน LINE ได้ตลอดเวลา
+    </div>
+    <button type="button" class="service-done-button" data-close-modal="helpModal" data-i18n="close">ปิด</button>
+  </section>
+</div>
+
+<!-- 6. About Modal -->
+<div class="service-modal-backdrop" id="aboutModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <button class="service-modal-close" type="button" data-close-modal="aboutModal" aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">ℹ️</div>
+    <h2 id="aboutModalTitle" data-i18n="menuAbout">เกี่ยวกับ</h2>
+    <p class="service-modal-subtitle">pingpingshop (平平)</p>
+    <div class="info-body-copy" data-i18n="aboutBody">
+      pingpingshop แพลตฟอร์มช้อปปิ้งออนไลน์ที่รองรับหลายภาษาและระบบสมาชิก VIP เพื่อให้คุณเลือกซื้อสินค้าได้สะดวกทุกที่ทุกเวลา
+    </div>
+    <button type="button" class="service-done-button" data-close-modal="aboutModal" data-i18n="close">ปิด</button>
+  </section>
+</div>
+
+<!-- Service Center Choice Modal -->
+<div class="service-modal-backdrop" id="serviceChoiceModal" hidden>
+  <section class="service-modal" role="dialog" aria-modal="true" aria-labelledby="serviceChoiceTitle">
+    <button class="service-modal-close" type="button" data-close-service aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="service-modal-icon">☎</div>
+    <h2 id="serviceChoiceTitle" data-i18n="service">ศูนย์บริการ</h2>
+    <p class="service-modal-subtitle" data-i18n="chooseChannel">เลือกช่องทางติดต่อฝ่ายบริการ</p>
+    <div class="channel-stack">
+      <button type="button" class="line-option" id="openLineContact">
+        <span class="line-logo">LINE</span>
+        <span class="line-option-copy"><strong data-i18n="contactLine">ติดต่อฝ่ายบริการผ่านทาง LINE</strong><small data-i18n="lineHint">LINE ID: @978irvfq • แตะเพื่อดูข้อมูลติดต่อ</small></span>
+        <span class="line-option-arrow">›</span>
+      </button>
+      <button type="button" class="whatsapp-option" id="openWhatsAppContact">
+        <span class="whatsapp-logo">💬</span>
+        <span class="line-option-copy"><strong data-i18n="contactWhatsApp">ติดต่อฝ่ายบริการผ่านช่องทาง WhatsApp</strong><small data-i18n="whatsappHint">แตะเพื่อติดต่อผ่าน WhatsApp</small></span>
+        <span class="whatsapp-arrow">›</span>
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- LINE Contact Modal with Blank QR Slot for Backend Injection & LINE ID @978irvfq -->
+<div class="service-modal-backdrop" id="lineContactModal" hidden>
+  <section class="service-modal line-contact-modal" role="dialog" aria-modal="true" aria-labelledby="lineContactTitle">
+    <button class="service-modal-close" type="button" data-close-line aria-label="ปิด" data-i18n-aria-label="close">×</button>
+    <div class="line-logo large">LINE</div>
+    <h2 id="lineContactTitle" data-i18n="contactLine">ติดต่อฝ่ายบริการผ่านทาง LINE</h2>
+    <p class="service-modal-subtitle" data-i18n="lineModalSubtitle">เพิ่มเพื่อนด้วย LINE ID หรือกดปุ่มเพิ่มเพื่อนด้านล่าง</p>
+    <div class="line-contact-content">
+      <div class="qr-card">
+        <div class="qr-slot" id="lineQrSlot" data-backend-qr-slot="line">
+          <img id="lineQrImg" alt="LINE QR Code" hidden>
+        </div>
+        <small data-i18n="qrSlotHint">ช่องสำหรับ QR Code LINE จากระบบหลังบ้าน</small>
+      </div>
+      <div class="line-id-panel">
+        <span class="line-id-label">LINE ID</span>
+        <strong class="line-id-value">@978irvfq</strong>
+        <div class="line-actions-row">
+          <button type="button" class="copy-id-btn" id="copyLineIdBtn" data-i18n="copyLineId">คัดลอก ID</button>
+          <a class="add-line-link" href="https://line.me/R/ti/p/@978irvfq" target="_blank" rel="noopener noreferrer" data-i18n="addLineFriend">เพิ่มเพื่อน</a>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="service-done-button" data-close-line data-i18n="close">ปิด</button>
+  </section>
+</div>
+
+<div class="unavailable-toast" id="unavailableToast" hidden data-i18n="whatsappUnavailable">ยังไม่สะดวกให้บริการ</div>
+
+<script>
+const defaultItems=[
+ {id:1,cat:"fashion",price:14808,old:16900,sold:128,rating:4.9,off:12,img:"photo-1558981806-ec527fa84c39",name:{th:"ชุดแต่ง Forza 350 สีเขียว",lo:"ຊຸດແຕ່ງ Forza 350 ສີຂຽວ",en:"Forza 350 Green Custom Kit"}},
+ {id:2,cat:"sports",price:13797,old:31879,sold:417,rating:5.0,off:57,img:"photo-1538805060514-97d9cc17730c",name:{th:"ลู่วิ่งไฟฟ้า MY-HI C2 Pro",lo:"ລູ່ວິ່ງໄຟຟ້າ MY-HI C2 Pro",en:"MY-HI C2 Pro Electric Treadmill"}},
+ {id:3,cat:"homeGarden",price:2590,old:3990,sold:86,rating:4.8,off:35,img:"photo-1504148455328-c376907d081c",name:{th:"ชุดเครื่องมือไร้สาย Makita",lo:"ຊຸດເຄື່ອງມືໄຮ້ສາຍ Makita",en:"Makita Cordless Tool Set"}},
+ {id:4,cat:"appliances",price:8990,old:15900,sold:203,rating:4.9,off:58,img:"photo-1495474472287-4d71bcdd2085",name:{th:"เครื่องชงกาแฟอัตโนมัติ",lo:"ເຄື່ອງຊົງກາເຟອັດຕະໂນມັດ",en:"Automatic Coffee Maker"}},
+ {id:5,cat:"electronics",price:499,old:990,sold:1200,rating:4.8,off:50,img:"photo-1505740420928-5e560c06d30e",name:{th:"หูฟังไร้สาย Bluetooth",lo:"ຫູຟັງໄຮ້ສາຍ Bluetooth",en:"Wireless Bluetooth Headphones"}},
+ {id:6,cat:"fashion",price:359,old:790,sold:340,rating:4.7,off:54,img:"photo-1584917865442-de89df76afd3",name:{th:"กระเป๋าสะพายมินิมอล",lo:"ກະເປົ໋າສະພາຍມິນິມອລ",en:"Minimalist Shoulder Bag"}},
+ {id:7,cat:"fashion",price:690,old:1290,sold:512,rating:4.8,off:46,img:"photo-1542291026-7eec264c27ff",name:{th:"รองเท้าผ้าใบลำลอง",lo:"ເກີບຜ້າໃບລຳລອງ",en:"Casual Sneakers"}},
+ {id:8,cat:"electronics",price:799,old:1590,sold:678,rating:4.6,off:50,img:"photo-1523275335684-37898b6baf30",name:{th:"สมาร์ตวอทช์หน้าจอสัมผัส",lo:"ສະມາດວັອດໜ້າຈໍສຳຜັດ",en:"Touchscreen Smartwatch"}},
+ {id:9,cat:"fashion",price:189,old:450,sold:932,rating:4.7,off:58,img:"photo-1511499767150-a48a237f0083",name:{th:"แว่นกันแดด UV400",lo:"ແວ່ນກັນແດດ UV400",en:"UV400 Sunglasses"}},
+ {id:10,cat:"homeGarden",price:299,old:590,sold:241,rating:4.8,off:49,img:"photo-1507473885765-e6ed057f782c",name:{th:"โคมไฟตั้งโต๊ะ LED",lo:"ໂຄມໄຟຕັ້ງໂຕະ LED",en:"LED Desk Lamp"}},
+ {id:11,cat:"beauty",price:259,old:490,sold:1100,rating:4.9,off:47,img:"photo-1556228720-195a672e8a03",name:{th:"ครีมบำรุงผิวเติมความชุ่มชื้น",lo:"ຄຣີມບຳລຸງຜິວເຕີມຄວາມຊຸ່ມຊື່ນ",en:"Hydrating Skin Cream"}},
+ {id:12,cat:"homeGarden",price:2190,old:3590,sold:94,rating:4.7,off:39,img:"photo-1505693416388-ac5ce068fe85",name:{th:"เก้าอี้ทำงานเพื่อสุขภาพ",lo:"ຕັ່ງເຮັດວຽກເພື່ອສຸຂະພາບ",en:"Ergonomic Office Chair"}},
+ {id:13,cat:"electronics",price:590,old:1190,sold:438,rating:4.8,off:50,img:"photo-1608043152269-423dbba4e7e1",name:{th:"ลำโพง Bluetooth พกพา",lo:"ລຳໂພງ Bluetooth ພົກພາ",en:"Portable Bluetooth Speaker"}},
+ {id:14,cat:"fashion",price:399,old:890,sold:721,rating:4.9,off:55,img:"photo-1556821840-3a63f95609a7",name:{th:"เสื้อฮู้ด Unisex ผ้านุ่ม",lo:"ເສື້ອຮູດ Unisex ຜ້ານຸ່ມ",en:"Soft Unisex Hoodie"}},
+ {id:15,cat:"appliances",price:1590,old:2990,sold:315,rating:4.8,off:47,img:"photo-1585515320310-259814833e62",name:{th:"หม้อทอดไร้น้ำมัน 5 ลิตร",lo:"ໝໍ້ທອດໄຮ້ນ້ຳມັນ 5 ລິດ",en:"5L Air Fryer"}},
+ {id:16,cat:"homeGarden",price:159,old:350,sold:1500,rating:4.9,off:54,img:"photo-1602143407151-7111542de6e8",name:{th:"กระบอกน้ำเก็บอุณหภูมิ",lo:"ກະບອກນ້ຳເກັບອຸນຫະພູມ",en:"Insulated Water Bottle"}},
+ {id:17,cat:"electronics",price:229,old:490,sold:804,rating:4.7,off:53,img:"photo-1527864550417-7fd91fc51a46",name:{th:"เมาส์ไร้สาย Ergonomic",lo:"ເມົ້າໄຮ້ສາຍ Ergonomic",en:"Ergonomic Wireless Mouse"}},
+ {id:18,cat:"sports",price:349,old:690,sold:277,rating:4.8,off:49,img:"photo-1603988363607-e1e4a66962c5",name:{th:"เสื่อโยคะกันลื่น",lo:"ເສື່ອໂຍຄະກັນລື່ນ",en:"Non-Slip Yoga Mat"}},
+ {id:19,cat:"beauty",price:199,old:390,sold:645,rating:4.8,off:49,img:"photo-1608248543803-ba4f8c70ae0b",name:{th:"เซรั่มบำรุงผม",lo:"ເຊລັ່ມບຳລຸງຜົມ",en:"Hair Nourishing Serum"}},
+ {id:20,cat:"appliances",price:289,old:590,sold:389,rating:4.6,off:51,img:"photo-1587017539504-67cf0e9f4b6a",name:{th:"พัดลมตั้งโต๊ะ USB",lo:"ພັດລົມຕັ້ງໂຕະ USB",en:"USB Desk Fan"}}
+];
+
+const PRODUCTS_KEY="pingpingshop_products";
+const MISSIONS_KEY="pingpingshop_mission_products";
+const BANNER_KEY="pingpingshop_banner_config";
+const DEPOSITS_KEY="pingpingshop_deposit_logs";
+const ORDERS_KEY="pingpingshop_orders";
+
+function getItems(){
+ try{
+  const raw=localStorage.getItem(PRODUCTS_KEY);
+  if(!raw){
+   localStorage.setItem(PRODUCTS_KEY,JSON.stringify(defaultItems));
+   return [...defaultItems];
+  }
+  const parsed=JSON.parse(raw);
+  return Array.isArray(parsed)?parsed:[...defaultItems];
+ }catch{return [...defaultItems]}
+}
+function saveItems(list){
+ try{localStorage.setItem(PRODUCTS_KEY,JSON.stringify(list))}catch{}
+}
+function resolveImgUrl(img){
+ const clean=String(img||"").trim();
+ if(!clean)return "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=650&q=80";
+ if(/^https?:\/\//i.test(clean)||clean.startsWith("data:image/"))return clean;
+ return `https://images.unsplash.com/${clean}?auto=format&fit=crop&w=650&q=80`;
+}
+
+function getMissionItems(){
+ try{return JSON.parse(localStorage.getItem(MISSIONS_KEY)||"[]")}catch{return[]}
+}
+function saveMissionItems(list){
+ try{localStorage.setItem(MISSIONS_KEY,JSON.stringify(list))}catch{}
+}
+
+function getBannerConfig(){
+ try{
+  const parsed=JSON.parse(localStorage.getItem(BANNER_KEY)||"null");
+  return parsed&&typeof parsed==="object"?parsed:{text:"",img:""};
+ }catch{return {text:"",img:""}}
+}
+function saveBannerConfig(cfg){
+ try{localStorage.setItem(BANNER_KEY,JSON.stringify(cfg))}catch{}
+}
+
+function getDepositLogs(){
+ try{return JSON.parse(localStorage.getItem(DEPOSITS_KEY)||"[]")}catch{return[]}
+}
+function saveDepositLogs(logs){
+ try{localStorage.setItem(DEPOSITS_KEY,JSON.stringify(logs))}catch{}
+}
+
+function getOrders(){
+ try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]")}catch{return[]}
+}
+function saveOrders(list){
+ try{localStorage.setItem(ORDERS_KEY,JSON.stringify(list))}catch{}
+}
+
+const languageCopy = {
+ th:{
+  label:"ไทย",
+  pageTitle:"pingpingshop",
+  searchPlaceholder:"ค้นหาสินค้า เช่น เคส vivo, เสื้อผ้า, เครื่องใช้ไฟฟ้า",
+  search:"ค้นหา",
+  changeLanguage:"เปลี่ยนภาษา",
+  openCart:"เปิดตะกร้าสินค้า",
+  bannerArea:"พื้นที่สำหรับแบนเนอร์แบรนด์หรือโปรโมชั่น",
+  adPlaceholder:"รอลงโฆษณา",
+  all:"ทั้งหมด",fashion:"แฟชั่น",electronics:"อิเล็กทรอนิกส์",appliances:"เครื่องใช้ไฟฟ้า",homeGarden:"บ้านและสวน",beauty:"ความงาม",sports:"กีฬา",
+  recommended:"สินค้าแนะนำสำหรับคุณ",
+  itemUnit:"รายการ",
+  home:"หน้าหลัก",orders:"ออเดอร์",service:"ศูนย์บริการ",account:"บัญชี",
+  loginTitle:"เข้าสู่ระบบ",
+  registerTitle:"สมัครสมาชิก",
+  loginTab:"เข้าสู่ระบบ",
+  registerTab:"สมัครสมาชิก",
+  loginRequiredHint:"กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนเข้าใช้งานหน้าอื่นๆ",
+  usernameLabel:"ชื่อผู้ใช้",
+  usernamePlaceholder:"กรอกชื่อผู้ใช้",
+  regUsernameLabel:"ยูสเซอร์",
+  regUsernamePlaceholder:"กรอกยูสเซอร์",
+  userLabel:"User",
+  phoneLabel:"เบอร์โทรศัพท์",
+  phonePlaceholder:"กรอกเบอร์โทรศัพท์",
+  passwordLabel:"พาสเวิร์ด",
+  passwordPlaceholder:"กรอกพาสเวิร์ด",
+  emailLabel:"อีเมล",
+  emailPlaceholder:"กรอกอีเมล",
+  referralLabel:"รหัสแนะนำ",
+  referralPlaceholder:"กรอกรหัสแนะนำ (ถ้ามี)",
+  loginSubmit:"เข้าสู่ระบบ",
+  registerSubmit:"สมัครสมาชิก",
+  alertNoticeTitle:"แจ้งเตือน",
+  okBtn:"ตกลง",
+  errLoginRequired:"ต้องเข้าสู่ระบบหรือสมัครสมาชิกก่อนจึงจะไปหน้าอื่นได้",
+  errUserNotFound:"ไม่พบบัญชีดังกล่าว",
+  errWrongCreds:"ชื่อผู้ใช้ หรือพาสเวิร์ดไม่ถูกต้อง",
+  errPhoneExists:"ยูสเซอร์นี้ถูกสมัครสมาชิกแล้ว",
+  uploadPhotoShort:"อัปโหลด",
+  uploadPhotoBtn:"อัปโหลดรูปภาพ",
+  balanceLabel:"ยอดเงิน",
+  menuAccountInfo:"ข้อมูลส่วนตัว",
+  menuTopup:"เติมเงิน",
+  menuWithdraw:"ถอนเงิน",
+  menuWithdrawHistory:"ประวัติการถอนเงิน",
+  menuHelp:"ช่วยเหลือ",
+  menuAbout:"เกี่ยวกับ",
+  logout:"ออกจากระบบ",
+  personalInfoTitle:"ข้อมูลส่วนตัว",
+  personalInfoSub:"ตรวจสอบและกรอกข้อมูลส่วนตัวให้ครบถ้วนแล้วกดยืนยัน",
+  personalLockedMsg:"ยืนยันข้อมูลครบถ้วนแล้ว ไม่สามารถแก้ไขข้อมูลทุกอย่างได้อีก",
+  firstNameLabel:"ชื่อ",
+  firstNamePlaceholder:"กรอกชื่อ",
+  lastNameLabel:"นามสกุล",
+  lastNamePlaceholder:"กรอกนามสกุล",
+  bankNameLabel:"บัญชีธนาคาร",
+  bankNamePlaceholder:"กรอกบัญชีธนาคาร",
+  bankAccountLabel:"เลขบัญชีธนาคาร",
+  bankAccountPlaceholder:"กรอกเลขบัญชีธนาคาร",
+  confirmBtn:"ยืนยัน",
+  fillAllPersonalErr:"กรุณากรอกข้อมูลให้ครบทุกช่องก่อนกดยืนยัน",
+  contactServiceTitle:"ติดต่อศูนย์บริการ",
+  topupContactDesc:"หากต้องการเติมเงิน กรุณาติดต่อศูนย์บริการผ่านช่องทางด้านล่าง",
+  withdrawAmountLabel:"ยอดเงินที่ต้องการถอน",
+  confirmWithdrawBtn:"ยืนยันถอนเงิน",
+  invalidWithdrawErr:"กรุณากรอกยอดเงินที่ต้องการถอนให้ถูกต้อง",
+  insufficientBalanceErr:"ยอดเงินไม่เพียงพอสำหรับการถอน",
+  processingText:"กำลังดำเนินการ",
+  processingWait:"ระบบกำลังทำรายการ จะปิดอัตโนมัติใน 3 วินาที",
+  withdrawHistorySub:"รายการถอนเงินทั้งหมดของคุณ",
+  withdrawHistoryEmpty:"ยังไม่มีรายการถอนเงิน",
+  helpSub:"คำแนะนำการใช้งานและติดต่อเจ้าหน้าที่",
+  helpBody:"• กรอกข้อมูลส่วนตัวให้ครบถ้วนและกดยืนยันเพื่อผูกบัญชีรับเงิน<br>• หากต้องการเติมเงินหรือสอบถามปัญหา สามารถติดต่อศูนย์บริการผ่าน LINE ได้ตลอดเวลา",
+  aboutBody:"pingpingshop แพลตฟอร์มช้อปปิ้งออนไลน์ที่รองรับหลายภาษาและระบบสมาชิก VIP เพื่อให้คุณเลือกซื้อสินค้าได้สะดวกทุกที่ทุกเวลา",
+  addCart:"ซื้อ",
+  freeShip:"ส่งฟรีเมื่อครบ ฿499",
+  noResults:"ไม่พบสินค้าที่ค้นหา ลองใช้คำค้นอื่น",
+  sold:"ขายได้",
+  cartTitle:"ตะกร้าสินค้า",
+  cartEmpty:"ยังไม่มีสินค้าในตะกร้า",
+  totalLabel:"รวมทั้งหมด",
+  checkout:"ดำเนินการสั่งซื้อ",
+  checkoutAlert:"บันทึกคำสั่งซื้อเรียบร้อยแล้ว สามารถดูได้ที่แดชบอร์ดแอดมิน (รายการสั่งซื้อ)",
+  decreaseQty:"ลดจำนวน",
+  increaseQty:"เพิ่มจำนวน",
+  removeItem:"ลบ",
+  close:"ปิด",
+  chooseChannel:"เลือกช่องทางติดต่อฝ่ายบริการ",
+  contactLine:"ติดต่อฝ่ายบริการผ่านทาง LINE",
+  contactWhatsApp:"ติดต่อฝ่ายบริการผ่านช่องทาง WhatsApp",
+  whatsappHint:"แตะเพื่อติดต่อผ่าน WhatsApp",
+  whatsappUnavailable:"ยังไม่สะดวกให้บริการ",
+  lineHint:"LINE ID: @978irvfq • แตะเพื่อดูข้อมูลติดต่อ",
+  lineModalTitle:"ติดต่อฝ่ายบริการผ่านทาง LINE",
+  lineModalSubtitle:"เพิ่มเพื่อนด้วย LINE ID หรือกดปุ่มเพิ่มเพื่อนด้านล่าง",
+  qrSlotHint:"ช่องสำหรับ QR Code LINE จากระบบหลังบ้าน",
+  copyLineId:"คัดลอก ID",
+  copiedLineId:"คัดลอก @978irvfq แล้ว",
+  addLineFriend:"เพิ่มเพื่อน"
+ },
+ lo:{
+  label:"ລາວ",
+  pageTitle:"pingpingshop",
+  searchPlaceholder:"ຄົ້ນຫາສິນຄ້າ ເຊັ່ນ ເຄສ vivo, ເສື້ອຜ້າ, ເຄື່ອງໃຊ້ໄຟຟ້າ",
+  search:"ຄົ້ນຫາ",
+  changeLanguage:"ປ່ຽນພາສາ",
+  openCart:"ເປີດກະຕ່າສິນຄ້າ",
+  bannerArea:"ພື້ນທີ່ສຳລັບແບນເນີແບຣນ ຫຼື ໂປຣໂມຊັນ",
+  adPlaceholder:"ລໍຖ້າລົງໂຄສະນາ",
+  all:"ທັງໝົດ",fashion:"ແຟຊັນ",electronics:"ເອເລັກໂຕຣນິກ",appliances:"ເຄື່ອງໃຊ້ໄຟຟ້າ",homeGarden:"ເຮືອນ ແລະ ສວນ",beauty:"ຄວາມງາມ",sports:"ກິລາ",
+  recommended:"ສິນຄ້າແນະນຳສຳລັບທ່ານ",
+  itemUnit:"ລາຍການ",
+  home:"ໜ້າຫຼັກ",orders:"ຄຳສັ່ງຊື້",service:"ສູນບໍລິການ",account:"ບັນຊີ",
+  loginTitle:"ເຂົ້າສູ່ລະບົບ",
+  registerTitle:"ສະໝັກສະມາຊິກ",
+  loginTab:"ເຂົ້າສູ່ລະບົບ",
+  registerTab:"ສະໝັກສະມາຊິກ",
+  loginRequiredHint:"ກະລຸນາເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນໄປໜ້າອື່ນ",
+  usernameLabel:"ຊື່ຜູ້ໃຊ້",
+  usernamePlaceholder:"ປ້ອນຊື່ຜູ້ໃຊ້",
+  regUsernameLabel:"ຢູສເຊີ",
+  regUsernamePlaceholder:"ປ້ອນຢູສເຊີ",
+  userLabel:"User",
+  phoneLabel:"ເບີໂທລະສັບ",
+  phonePlaceholder:"ປ້ອນເບີໂທລະສັບ",
+  passwordLabel:"ລະຫັດຜ່ານ",
+  passwordPlaceholder:"ປ້ອນລະຫັດຜ່ານ",
+  emailLabel:"ອີເມວ",
+  emailPlaceholder:"ປ້ອນອີເມວ",
+  referralLabel:"ລະຫັດແນະນຳ",
+  referralPlaceholder:"ປ້ອນລະຫັດແນະນຳ (ຖ້າມີ)",
+  loginSubmit:"ເຂົ້າສູ່ລະບົບ",
+  registerSubmit:"ສະໝັກສະມາຊິກ",
+  alertNoticeTitle:"ແຈ້ງເຕືອນ",
+  okBtn:"ຕົກລົງ",
+  errLoginRequired:"ຕ້ອງເຂົ້າສູ່ລະບົບ ຫຼື ສະໝັກສະມາຊິກກ່ອນຈຶ່ງໄປໜ້າອື່ນໄດ້",
+  errUserNotFound:"ບໍ່ພົບບັນຊີດັ່ງກ່າວ",
+  errWrongCreds:"ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
+  errPhoneExists:"ຢູສເຊີນີ້ໄດ້ສະໝັກສະມາຊິກແລ້ວ",
+  uploadPhotoShort:"ອັບໂຫຼດ",
+  uploadPhotoBtn:"ອັບໂຫຼດຮູບພາບ",
+  balanceLabel:"ຍອດເງິນ",
+  menuAccountInfo:"ຂໍ້ມູນສ່ວນຕົວ",
+  menuTopup:"ເຕີມເງິນ",
+  menuWithdraw:"ຖອນເງິນ",
+  menuWithdrawHistory:"ປະຫວັດການຖອນເງິນ",
+  menuHelp:"ຊ່ວຍເຫຼືອ",
+  menuAbout:"ກ່ຽວກັບ",
+  logout:"ອອກຈາກລະບົບ",
+  personalInfoTitle:"ຂໍ້ມູນສ່ວນຕົວ",
+  personalInfoSub:"ກວດສອບ ແລະ ປ້ອນຂໍ້ມູນສ່ວນຕົວໃຫ້ຄົບຖ້ວນແລ້ວກົດຢືນຢັນ",
+  personalLockedMsg:"ຢືນຢັນຂໍ້ມູນຄົບຖ້ວນແລ້ວ ບໍ່ສາມາດແກ້ໄຂຂໍ້ມູນທຸກຢ່າງໄດ້ອີກ",
+  firstNameLabel:"ຊື່",
+  firstNamePlaceholder:"ປ້ອນຊື່",
+  lastNameLabel:"ນາມສະກຸນ",
+  lastNamePlaceholder:"ປ້ອນນາມສະກຸນ",
+  bankNameLabel:"ບັນຊີທະນາຄານ",
+  bankNamePlaceholder:"ປ້ອນບັນຊີທະນາຄານ",
+  bankAccountLabel:"ເລກບັນຊີທະນາຄານ",
+  bankAccountPlaceholder:"ປ້ອນເລກບັນຊີທະນາຄານ",
+  confirmBtn:"ຢືນຢັນ",
+  fillAllPersonalErr:"ກະລຸນາປ້ອນຂໍ້ມູນໃຫ້ຄົບທຸກຊ່ອງກ່ອນກົດຢືນຢັນ",
+  contactServiceTitle:"ຕິດຕໍ່ສູນບໍລິການ",
+  topupContactDesc:"ຫາກຕ້ອງການເຕີມເງິນ ກະລຸນາຕິດຕໍ່ສູນບໍລິການຜ່ານຊ່ອງທາງດ້ານລຸ່ມ",
+  withdrawAmountLabel:"ຍອດເງິນທີ່ຕ້ອງການຖອນ",
+  confirmWithdrawBtn:"ຢືນຢັນຖອນເງິນ",
+  invalidWithdrawErr:"ກະລຸນາປ້ອນຍອດເງິນທີ່ຕ້ອງການຖອນໃຫ້ຖືກຕ້ອງ",
+  insufficientBalanceErr:"ຍອດເງິນບໍ່ພຽງພໍສຳລັບການຖອນ",
+  processingText:"ກຳລັງດຳເນີນການ",
+  processingWait:"ລະບົບກຳລັງເຮັດລາຍການ ຈະປິດອັດຕະໂນມັດໃນ 3 ວິນາທີ",
+  withdrawHistorySub:"ລາຍການຖອນເງິນທັງໝົດຂອງທ່ານ",
+  withdrawHistoryEmpty:"ຍັງບໍ່ມີລາຍການຖອນເງິນ",
+  helpSub:"ຄຳແນະນຳການນຳໃຊ້ ແລະ ຕິດຕໍ່ເຈົ້າໜ້າທີ່",
+  helpBody:"• ປ້ອນຂໍ້ມູນສ່ວນຕົວໃຫ້ຄົບຖ້ວນ ແລະ ກົດຢືນຢັນເພື່ອຜູກບັນຊີຮັບເງິນ<br>• ຫາກຕ້ອງການເຕີມເງິນ ຫຼື ສອບຖາມບັນຫາ ສາມາດຕິດຕໍ່ສູນບໍລິການຜ່ານ LINE ໄດ້ຕະຫຼອດເວລາ",
+  aboutBody:"pingpingshop ແພລດຟອມຊື້ເຄື່ອງອອນລາຍທີ່ຮອງຮັບຫຼາຍພາສາ ແລະ ລະບົບສະມາຊິກ VIP ເພື່ອໃຫ້ທ່ານເລືອກຊື້ສິນຄ້າໄດ້ສະດວກທຸກບ່ອນທຸກເວລາ",
+  addCart:"ຊື້",
+  freeShip:"ສົ່ງຟຣີ ເມື່ອຄົບ ฿499",
+  noResults:"ບໍ່ພົບສິນຄ້າທີ່ຄົ້ນຫາ ລອງໃຊ້ຄຳຄົ້ນອື່ນ",
+  sold:"ຂາຍແລ້ວ",
+  cartTitle:"ກະຕ່າສິນຄ້າ",
+  cartEmpty:"ຍັງບໍ່ມີສິນຄ້າໃນກະຕ່າ",
+  totalLabel:"ລວມທັງໝົດ",
+  checkout:"ດຳເນີນການສັ່ງຊື້",
+  checkoutAlert:"ບັນທຶກຄຳສັ່ງຊື້ຮຽບຮ້ອຍແລ້ວ",
+  decreaseQty:"ຫຼຸດຈຳນວນ",
+  increaseQty:"ເພີ່ມຈຳນວນ",
+  removeItem:"ລຶບ",
+  close:"ປິດ",
+  chooseChannel:"ເລືອກຊ່ອງທາງຕິດຕໍ່ຝ່າຍບໍລິການ",
+  contactLine:"ຕິດຕໍ່ຝ່າຍບໍລິການຜ່ານທາງ LINE",
+  contactWhatsApp:"ຕິດຕໍ່ຝ່າຍບໍລິການຜ່ານຊ່ອງທາງ WhatsApp",
+  whatsappHint:"ແຕະເພື່ອຕິດຕໍ່ຜ່ານ WhatsApp",
+  whatsappUnavailable:"ຍັງບໍ່ສະດວກໃຫ້ບໍລິການ",
+  lineHint:"LINE ID: @978irvfq • ແຕະເພື່ອເບິ່ງຂໍ້ມູນຕິດຕໍ່",
+  lineModalTitle:"ຕິດຕໍ່ຝ່າຍບໍລິການຜ່ານທາງ LINE",
+  lineModalSubtitle:"ເພີ່ມໝູ່ດ້ວຍ LINE ID ຫຼື ກົດປຸ່ມເພີ່ມໝູ່ດ້ານລຸ່ມ",
+  qrSlotHint:"ຊ່ອງສຳລັບ QR Code LINE ຈາກລະບົບຫຼັງບ້ານ",
+  copyLineId:"ຄັດລອກ ID",
+  copiedLineId:"ຄັດລອກ @978irvfq ແລ້ວ",
+  addLineFriend:"ເພີ່ມໝູ່"
+ },
+ en:{
+  label:"English",
+  pageTitle:"pingpingshop",
+  searchPlaceholder:"Search products, e.g. vivo cases, fashion, appliances",
+  search:"Search",
+  changeLanguage:"Change language",
+  openCart:"Open shopping cart",
+  bannerArea:"Brand or promotional banner area",
+  adPlaceholder:"Ad Space Available",
+  all:"All",fashion:"Fashion",electronics:"Electronics",appliances:"Appliances",homeGarden:"Home & Garden",beauty:"Beauty",sports:"Sports",
+  recommended:"Recommended for you",
+  itemUnit:"items",
+  home:"Home",orders:"Orders",service:"Support",account:"Account",
+  loginTitle:"Log In",
+  registerTitle:"Sign Up",
+  loginTab:"Log In",
+  registerTab:"Sign Up",
+  loginRequiredHint:"Please log in or register before accessing other pages",
+  usernameLabel:"Username",
+  usernamePlaceholder:"Enter username",
+  regUsernameLabel:"User",
+  regUsernamePlaceholder:"Enter user",
+  userLabel:"User",
+  phoneLabel:"Phone Number",
+  phonePlaceholder:"Enter phone number",
+  passwordLabel:"Password",
+  passwordPlaceholder:"Enter password",
+  emailLabel:"Email",
+  emailPlaceholder:"Enter email address",
+  referralLabel:"Referral Code",
+  referralPlaceholder:"Enter referral code (optional)",
+  loginSubmit:"Log In",
+  registerSubmit:"Sign Up",
+  alertNoticeTitle:"Notice",
+  okBtn:"OK",
+  errLoginRequired:"You must log in or register before going to other pages",
+  errUserNotFound:"Account not found",
+  errWrongCreds:"Invalid username or password",
+  errPhoneExists:"This user is already registered",
+  uploadPhotoShort:"Upload",
+  uploadPhotoBtn:"Upload Photo",
+  balanceLabel:"Balance",
+  menuAccountInfo:"Personal Info",
+  menuTopup:"Top Up",
+  menuWithdraw:"Withdraw",
+  menuWithdrawHistory:"Withdrawal History",
+  menuHelp:"Help",
+  menuAbout:"About",
+  logout:"Log Out",
+  personalInfoTitle:"Personal Information",
+  personalInfoSub:"Review and fill in all personal information, then confirm",
+  personalLockedMsg:"Information confirmed and locked. No fields can be edited anymore.",
+  firstNameLabel:"First Name",
+  firstNamePlaceholder:"Enter first name",
+  lastNameLabel:"Last Name",
+  lastNamePlaceholder:"Enter last name",
+  bankNameLabel:"Bank Account",
+  bankNamePlaceholder:"Enter bank name",
+  bankAccountLabel:"Bank Account Number",
+  bankAccountPlaceholder:"Enter bank account number",
+  confirmBtn:"Confirm",
+  fillAllPersonalErr:"Please fill in all required fields before confirming",
+  contactServiceTitle:"Contact Support",
+  topupContactDesc:"To top up your balance, please contact our support team via the channel below",
+  withdrawAmountLabel:"Withdrawal Amount",
+  confirmWithdrawBtn:"Confirm Withdrawal",
+  invalidWithdrawErr:"Please enter a valid withdrawal amount",
+  insufficientBalanceErr:"Insufficient balance for withdrawal",
+  processingText:"Processing",
+  processingWait:"Processing your request. Closing automatically in 3 seconds.",
+  withdrawHistorySub:"All of your withdrawal records",
+  withdrawHistoryEmpty:"No withdrawal records yet",
+  helpSub:"Usage guide and customer support",
+  helpBody:"• Complete all personal information and confirm to bind your payout account<br>• For top-ups or assistance, contact customer support via LINE anytime",
+  aboutBody:"pingpingshop is a multi-language online shopping platform with VIP membership features for convenient shopping anytime.",
+  addCart:"Buy",
+  freeShip:"Free shipping over ฿499",
+  noResults:"No products found. Try another search.",
+  sold:"sold",
+  cartTitle:"Shopping Cart",
+  cartEmpty:"Your cart is empty",
+  totalLabel:"Total",
+  checkout:"Proceed to Checkout",
+  checkoutAlert:"Order recorded successfully.",
+  decreaseQty:"Decrease quantity",
+  increaseQty:"Increase quantity",
+  removeItem:"Remove",
+  close:"Close",
+  chooseChannel:"Choose a support channel",
+  contactLine:"ติดต่อฝ่ายบริการผ่านทาง LINE",
+  contactWhatsApp:"ติดต่อฝ่ายบริการผ่านช่องทาง WhatsApp",
+  whatsappHint:"Tap to contact via WhatsApp",
+  whatsappUnavailable:"ยังไม่สะดวกให้บริการ",
+  lineHint:"LINE ID: @978irvfq • Tap to view contact info",
+  lineModalTitle:"ติดต่อฝ่ายบริการผ่านทาง LINE",
+  lineModalSubtitle:"Add friend by LINE ID or use the Add Friend button below",
+  qrSlotHint:"Reserved slot for LINE QR Code from backend",
+  copyLineId:"Copy ID",
+  copiedLineId:"Copied @978irvfq",
+  addLineFriend:"Add Friend"
+ }
+};
+
+let currentLanguage="th";
+const grid=document.getElementById("products");
+let category="all",query="";
+const cart=new Map();
+
+/* Apply Banner Config to Storefront */
+function applyStoreBanner(){
+ const cfg=getBannerConfig();
+ const box=document.getElementById("storeBannerBox");
+ const imgEl=document.getElementById("storeBannerImg");
+ const textEl=document.getElementById("storeBannerText");
+ if(!box||!imgEl||!textEl)return;
+ const imgSrc=(cfg.img||"").trim();
+ const customText=(cfg.text||"").trim();
+ textEl.textContent=customText||tText().adPlaceholder;
+ if(imgSrc){
+  imgEl.src=imgSrc;
+  imgEl.hidden=false;
+  textEl.hidden=!customText;
+  box.classList.add("has-banner");
+ }else{
+  imgEl.removeAttribute("src");
+  imgEl.hidden=true;
+  textEl.hidden=false;
+  box.classList.remove("has-banner");
+ }
+}
+
+/* Backend LINE QR Slot Helper */
+function setLineQrFromBackend(src){
+ const imgEl=document.getElementById("lineQrImg");
+ if(!imgEl)return;
+ const cleanSrc=typeof src==="string"?src.trim():"";
+ if(cleanSrc){
+  imgEl.src=cleanSrc;
+  imgEl.hidden=false;
+ }else{
+  imgEl.removeAttribute("src");
+  imgEl.hidden=true;
+ }
+}
+window.setLineQrFromBackend=setLineQrFromBackend;
+if(window.PINGPING_BACKEND_CONFIG&&window.PINGPING_BACKEND_CONFIG.lineQrUrl){
+ setLineQrFromBackend(window.PINGPING_BACKEND_CONFIG.lineQrUrl);
+}
+
+/* Admin Credentials & Auth State */
+const ADMIN_USER="admin789";
+const ADMIN_PASS="admin789";
+const AUTH_KEY="pingpingshop_logged_in_user";
+const ROLE_KEY="pingpingshop_logged_in_role";
+const USERS_KEY="pingpingshop_registered_users";
+
+let loggedInUser=null;
+let loggedInRole="user";
+let authMode="login";
+let currentErrorKey=null;
+let currentPage="shop";
+let currentAdminSection="members";
+let processingTimer=null;
+let toastTimer=null;
+
+try{
+ loggedInUser=sessionStorage.getItem(AUTH_KEY)||null;
+ loggedInRole=sessionStorage.getItem(ROLE_KEY)||(loggedInUser===ADMIN_USER?"admin":"user");
+}catch{}
+
+function getUsers(){
+ try{return JSON.parse(localStorage.getItem(USERS_KEY)||"[]")}catch{return[]}
+}
+function saveUsers(users){
+ try{localStorage.setItem(USERS_KEY,JSON.stringify(users))}catch{}
+}
+function getActiveUserObj(){
+ if(!loggedInUser||loggedInRole==="admin")return null;
+ const users=getUsers();
+ const u=users.find(x=>x.phone===loggedInUser);
+ if(!u)return null;
+ u.balance=typeof u.balance==="number"?u.balance:0;
+ u.vip=typeof u.vip==="number"?u.vip:0;
+ u.profile=u.profile||{firstName:"",lastName:"",phone:"",email:"",bankName:"",bankAccount:"",referral:"",locked:false};
+ u.withdrawals=Array.isArray(u.withdrawals)?u.withdrawals:[];
+ return u;
+}
+function updateActiveUserObj(mutator){
+ if(!loggedInUser||loggedInRole==="admin")return null;
+ const users=getUsers();
+ const idx=users.findIndex(x=>x.phone===loggedInUser);
+ if(idx===-1)return null;
+ mutator(users[idx]);
+ saveUsers(users);
+ return users[idx];
+}
+
+const storefrontPage=document.getElementById("storefrontPage");
+const adminDashboard=document.getElementById("adminDashboard");
+const loginModal=document.getElementById("loginModal");
+const loginForm=document.getElementById("loginForm");
+const registerForm=document.getElementById("registerForm");
+const tabLoginBtn=document.getElementById("tabLoginBtn");
+const tabRegisterBtn=document.getElementById("tabRegisterBtn");
+const loginError=document.getElementById("loginError");
+const accountAlertModal=document.getElementById("accountAlertModal");
+const accountAlertMessage=document.getElementById("accountAlertMessage");
+const closeAccountAlertBtn=document.getElementById("closeAccountAlertBtn");
+const userBadge=document.getElementById("userBadge");
+const shopView=document.getElementById("shopView");
+const profileView=document.getElementById("profileView");
+const homeNav=document.getElementById("homeNav");
+const ordersNav=document.getElementById("ordersNav");
+const accountNav=document.getElementById("accountNav");
+
+function isAuthenticated(){
+ if(!loggedInUser)return false;
+ if(loggedInRole==="admin")return true;
+ return getUsers().some(u=>u.phone===loggedInUser);
+}
+function isAdmin(){
+ return Boolean(loggedInUser)&&loggedInRole==="admin";
+}
+function showLoginError(key){
+ currentErrorKey=key;
+ loginError.textContent=tText()[key]||key;
+ loginError.classList.add("show");
+}
+function clearLoginError(){
+ currentErrorKey=null;
+ loginError.textContent="";
+ loginError.classList.remove("show");
+}
+function showAccountNotFoundPopup(){
+ clearLoginError();
+ accountAlertMessage.textContent=tText().errUserNotFound;
+ accountAlertModal.hidden=false;
+ setTimeout(()=>{
+  if(closeAccountAlertBtn)closeAccountAlertBtn.focus();
+ },20);
+}
+function closeAccountNotFoundPopup(){
+ accountAlertModal.hidden=true;
+ const loginPhoneEl=document.getElementById("loginPhone");
+ if(loginPhoneEl)loginPhoneEl.focus();
+}
+closeAccountAlertBtn.addEventListener("click",closeAccountNotFoundPopup);
+accountAlertModal.addEventListener("click",e=>{
+ if(e.target===accountAlertModal)closeAccountNotFoundPopup();
+});
+
+function setAuthTab(mode){
+ authMode=mode;
+ clearLoginError();
+ const isLogin=mode==="login";
+ tabLoginBtn.classList.toggle("active",isLogin);
+ tabRegisterBtn.classList.toggle("active",!isLogin);
+ loginForm.hidden=!isLogin;
+ registerForm.hidden=isLogin;
+ document.getElementById("loginModalTitle").textContent=isLogin?tText().loginTitle:tText().registerTitle;
+ setTimeout(()=>{
+  const target=document.getElementById(isLogin?"loginPhone":"regUsername");
+  if(target)target.focus();
+ },20);
+}
+function openMandatoryLogin(showRequiredMsg=false){
+ closeCart();
+ closeAllSecondaryModals();
+ setAuthTab("login");
+ if(showRequiredMsg){
+  showLoginError("errLoginRequired");
+ }
+ loginModal.hidden=false;
+}
+function renderProfileView(){
+ const u=getActiveUserObj();
+ if(!u)return;
+ document.getElementById("profilePhoneBold").textContent=u.phone;
+ document.getElementById("profileBalance").textContent=Number(u.balance||0).toFixed(2);
+ document.getElementById("profileVipBadge").textContent=`VIP ${Number(u.vip||0)}`;
+ const imgEl=document.getElementById("profileAvatarImg");
+ const fallbackEl=document.getElementById("profileAvatarFallback");
+ if(u.avatar){
+  imgEl.src=u.avatar;
+  imgEl.hidden=false;
+  fallbackEl.hidden=true;
+ }else{
+  imgEl.removeAttribute("src");
+  imgEl.hidden=true;
+  fallbackEl.hidden=false;
+ }
+}
+function navigateToPage(pageName){
+ if(!requireLogin())return;
+ currentPage=pageName;
+ closeCart();
+ if(pageName==="profile"){
+  if(isAdmin()){
+   showAdminDashboard();
+   return;
+  }
+  renderProfileView();
+  shopView.hidden=true;
+  profileView.hidden=false;
+  homeNav.classList.remove("active");
+  ordersNav.classList.remove("active");
+  accountNav.classList.add("active");
+ }else{
+  shopView.hidden=false;
+  profileView.hidden=true;
+  accountNav.classList.remove("active");
+  homeNav.classList.add("active");
+  ordersNav.classList.remove("active");
+ }
+}
+
+function switchAdminSection(sectionName){
+ currentAdminSection=sectionName;
+ document.querySelectorAll(".admin-nav-btn[data-admin-section]").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.adminSection===sectionName);
+ });
+ document.querySelectorAll(".admin-main[id^='adminSection-']").forEach(panel=>{
+  panel.hidden=panel.id!==`adminSection-${sectionName}`;
+ });
+ if(sectionName==="members")renderAdminMembers();
+ if(sectionName==="deposit")renderAdminDepositSection();
+ if(sectionName==="withdraw")renderAdminWithdraws();
+ if(sectionName==="orders")renderAdminOrders();
+ if(sectionName==="banner")renderAdminBannerSection();
+ if(sectionName==="addProduct")renderAdminProducts();
+ if(sectionName==="mission")renderAdminMissions();
+}
+
+function showAdminDashboard(){
+ closeCart();
+ closeAllSecondaryModals();
+ loginModal.hidden=true;
+ storefrontPage.hidden=true;
+ adminDashboard.hidden=false;
+ switchAdminSection(currentAdminSection||"members");
+}
+
+document.querySelectorAll(".admin-nav-btn[data-admin-section]").forEach(btn=>{
+ btn.addEventListener("click",()=>switchAdminSection(btn.dataset.adminSection));
+});
+
+function syncAuthUI(){
+ if(loggedInUser&&!isAuthenticated()){
+  loggedInUser=null;
+  loggedInRole="user";
+  try{
+   sessionStorage.removeItem(AUTH_KEY);
+   sessionStorage.removeItem(ROLE_KEY);
+  }catch{}
+ }
+ if(isAdmin()){
+  clearLoginError();
+  showAdminDashboard();
+  return;
+ }
+ adminDashboard.hidden=true;
+ storefrontPage.hidden=false;
+ if(isAuthenticated()){
+  loginModal.hidden=true;
+  clearLoginError();
+  userBadge.hidden=false;
+  userBadge.textContent=loggedInUser;
+  renderProfileView();
+ }else{
+  userBadge.hidden=true;
+  userBadge.textContent="";
+  currentPage="shop";
+  shopView.hidden=false;
+  profileView.hidden=true;
+  accountNav.classList.remove("active");
+  homeNav.classList.add("active");
+  openMandatoryLogin(false);
+ }
+}
+function requireLogin(){
+ if(isAuthenticated())return true;
+ openMandatoryLogin(true);
+ return false;
+}
+
+tabLoginBtn.addEventListener("click",()=>setAuthTab("login"));
+tabRegisterBtn.addEventListener("click",()=>setAuthTab("register"));
+
+loginForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const username=document.getElementById("loginPhone").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ if(!username||!password){
+  showLoginError("errLoginRequired");
+  return;
+ }
+
+ /* Check Admin Credentials */
+ if(username===ADMIN_USER){
+  if(password!==ADMIN_PASS){
+   showLoginError("errWrongCreds");
+   return;
+  }
+  loggedInUser=ADMIN_USER;
+  loggedInRole="admin";
+  try{
+   sessionStorage.setItem(AUTH_KEY,ADMIN_USER);
+   sessionStorage.setItem(ROLE_KEY,"admin");
+  }catch{}
+  loginForm.reset();
+  syncAuthUI();
+  return;
+ }
+
+ /* Must match a registered/backend user account and password */
+ const users=getUsers();
+ const existing=users.find(u=>u.phone===username);
+ if(!existing){
+  showAccountNotFoundPopup();
+  return;
+ }
+ if(existing.password!==password){
+  showLoginError("errWrongCreds");
+  return;
+ }
+
+ loggedInUser=username;
+ loggedInRole="user";
+ try{
+  sessionStorage.setItem(AUTH_KEY,username);
+  sessionStorage.setItem(ROLE_KEY,"user");
+ }catch{}
+ loginForm.reset();
+ syncAuthUI();
+});
+
+registerForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const username=document.getElementById("regUsername").value.trim();
+ const password=document.getElementById("regPassword").value;
+ const phone=document.getElementById("regPhone").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const referral=document.getElementById("regReferral").value.trim();
+ if(!username||!password||!phone||!email){
+  showLoginError("errLoginRequired");
+  return;
+ }
+ if(username===ADMIN_USER){
+  showLoginError("errPhoneExists");
+  return;
+ }
+ const users=getUsers();
+ if(users.some(u=>u.phone===username)){
+  showLoginError("errPhoneExists");
+  return;
+ }
+ users.push({
+  phone:username,
+  password,
+  mobile:phone,
+  email,
+  referral,
+  avatar:"",
+  balance:0,
+  vip:0,
+  profile:{firstName:"",lastName:"",phone,email,bankName:"",bankAccount:"",referral,locked:false},
+  withdrawals:[]
+ });
+ saveUsers(users);
+ loggedInUser=username;
+ loggedInRole="user";
+ try{
+  sessionStorage.setItem(AUTH_KEY,username);
+  sessionStorage.setItem(ROLE_KEY,"user");
+ }catch{}
+ registerForm.reset();
+ syncAuthUI();
+});
+
+loginModal.addEventListener("click",e=>{
+ if(e.target===loginModal&&!isAuthenticated()){
+  showLoginError("errLoginRequired");
+ }
+});
+
+/* Admin Dashboard: 1. จัดการสมาชิก Logic */
+const adminMembersTbody=document.getElementById("adminMembersTbody");
+const adminMemberSearch=document.getElementById("adminMemberSearch");
+const adminMemberModal=document.getElementById("adminMemberModal");
+const adminMemberForm=document.getElementById("adminMemberForm");
+const adminMemberError=document.getElementById("adminMemberError");
+
+function escapeHtml(str){
+ return String(str||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+function renderAdminMembers(){
+ const users=getUsers();
+ const q=(adminMemberSearch.value||"").trim().toLowerCase();
+
+ const totalBalance=users.reduce((sum,u)=>sum+Number(u.balance||0),0);
+ const verifiedCount=users.filter(u=>u.profile&&u.profile.locked).length;
+ document.getElementById("statTotalMembers").textContent=users.length;
+ document.getElementById("statTotalBalance").textContent=totalBalance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById("statVerifiedMembers").textContent=verifiedCount;
+
+ const filtered=users.filter(u=>{
+  if(!q)return true;
+  const p=u.profile||{};
+  const mob=p.phone||u.mobile||"";
+  const mail=p.email||u.email||"";
+  const ref=p.referral||u.referral||"";
+  const hay=[u.phone,mob,mail,ref,p.firstName,p.lastName,p.bankName,p.bankAccount].join(" ").toLowerCase();
+  return hay.includes(q);
+ });
+
+ if(!filtered.length){
+  adminMembersTbody.innerHTML=`<tr><td colspan="7" style="text-align:center;color:#64748b;padding:28px">ไม่พบข้อมูลสมาชิกในระบบ</td></tr>`;
+  return;
+ }
+
+ adminMembersTbody.innerHTML=filtered.map(u=>{
+  const p=u.profile||{};
+  const mob=p.phone||u.mobile||"-";
+  const fullName=(p.firstName||p.lastName)?`${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}`.trim():"<span style='color:#94a3b8'>ยังไม่ระบุ</span>";
+  const bankInfo=(p.bankName||p.bankAccount)?`${escapeHtml(p.bankName)}<br><small style="color:#64748b">${escapeHtml(p.bankAccount)}</small>`:"<span style='color:#94a3b8'>ยังไม่ผูกบัญชี</span>";
+  const statusChip=p.locked
+   ?`<span class="status-chip locked">ยืนยันแล้ว</span>`
+   :`<span class="status-chip unlocked">ยังไม่ยืนยัน</span>`;
+  return `<tr>
+   <td><strong>${escapeHtml(u.phone)}</strong><br><small style="color:#64748b">${escapeHtml(mob)}</small></td>
+   <td>${fullName}</td>
+   <td>${bankInfo}</td>
+   <td><strong style="color:#d83b24">${Number(u.balance||0).toFixed(2)}</strong></td>
+   <td><span class="vip-pill" style="font-size:11px;padding:3px 9px">VIP ${Number(u.vip||0)}</span></td>
+   <td>${statusChip}</td>
+   <td>
+    <div class="admin-action-group">
+     <button type="button" class="btn-edit-member" data-edit-phone="${escapeHtml(u.phone)}">แก้ไข</button>
+     <button type="button" class="btn-del-member" data-del-phone="${escapeHtml(u.phone)}">ลบ</button>
+    </div>
+   </td>
+  </tr>`;
+ }).join("");
+}
+
+function openAdminMemberModal(phone=""){
+ adminMemberError.textContent="";
+ adminMemberError.classList.remove("show");
+ const isEdit=Boolean(phone);
+ document.getElementById("adminMemberModalTitle").textContent=isEdit?"แก้ไขข้อมูลสมาชิก":"เพิ่มสมาชิกใหม่";
+ document.getElementById("amOriginalPhone").value=phone;
+
+ if(isEdit){
+  const u=getUsers().find(x=>x.phone===phone);
+  if(!u)return;
+  const p=u.profile||{};
+  document.getElementById("amPhone").value=u.phone||"";
+  document.getElementById("amPassword").value=u.password||"";
+  document.getElementById("amMobile").value=p.phone||u.mobile||"";
+  document.getElementById("amEmail").value=p.email||u.email||"";
+  document.getElementById("amReferral").value=p.referral||u.referral||"";
+  document.getElementById("amBalance").value=Number(u.balance||0).toFixed(2);
+  document.getElementById("amVip").value=String(Number(u.vip||0));
+  document.getElementById("amFirstName").value=p.firstName||"";
+  document.getElementById("amLastName").value=p.lastName||"";
+  document.getElementById("amBankName").value=p.bankName||"";
+  document.getElementById("amBankAccount").value=p.bankAccount||"";
+  document.getElementById("amLocked").value=p.locked?"true":"false";
+ }else{
+  adminMemberForm.reset();
+  document.getElementById("amBalance").value="0.00";
+  document.getElementById("amVip").value="0";
+  document.getElementById("amLocked").value="false";
+ }
+ adminMemberModal.hidden=false;
+}
+
+adminMemberSearch.addEventListener("input",renderAdminMembers);
+document.getElementById("adminOpenAddMemberBtn").addEventListener("click",()=>openAdminMemberModal(""));
+
+adminMembersTbody.addEventListener("click",e=>{
+ const editBtn=e.target.closest("[data-edit-phone]");
+ if(editBtn){
+  openAdminMemberModal(editBtn.dataset.editPhone);
+  return;
+ }
+ const delBtn=e.target.closest("[data-del-phone]");
+ if(delBtn){
+  const targetPhone=delBtn.dataset.delPhone;
+  if(confirm(`ยืนยันการลบสมาชิก "${targetPhone}" ออกจากระบบ?`)){
+   const users=getUsers().filter(u=>u.phone!==targetPhone);
+   saveUsers(users);
+   renderAdminMembers();
+  }
+ }
+});
+
+adminMemberForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const origPhone=document.getElementById("amOriginalPhone").value.trim();
+ const phone=document.getElementById("amPhone").value.trim();
+ const password=document.getElementById("amPassword").value.trim();
+ const mobile=document.getElementById("amMobile").value.trim();
+ const email=document.getElementById("amEmail").value.trim();
+ const referral=document.getElementById("amReferral").value.trim();
+ const balance=parseFloat(document.getElementById("amBalance").value);
+ const vip=parseInt(document.getElementById("amVip").value,10)||0;
+ const firstName=document.getElementById("amFirstName").value.trim();
+ const lastName=document.getElementById("amLastName").value.trim();
+ const bankName=document.getElementById("amBankName").value.trim();
+ const bankAccount=document.getElementById("amBankAccount").value.trim();
+ const locked=document.getElementById("amLocked").value==="true";
+
+ if(!phone||!password){
+  adminMemberError.textContent="กรุณากรอกยูสเซอร์และพาสเวิร์ด";
+  adminMemberError.classList.add("show");
+  return;
+ }
+ if(phone===ADMIN_USER){
+  adminMemberError.textContent="ไม่สามารถใช้ชื่อยูสเซอร์เดียวกับแอดมินได้";
+  adminMemberError.classList.add("show");
+  return;
+ }
+ if(isNaN(balance)||balance<0){
+  adminMemberError.textContent="กรุณากรอกยอดเงินให้ถูกต้อง (0 ขึ้นไป)";
+  adminMemberError.classList.add("show");
+  return;
+ }
+
+ const users=getUsers();
+ if(phone!==origPhone&&users.some(u=>u.phone===phone)){
+  adminMemberError.textContent="ยูสเซอร์นี้มีอยู่ในระบบแล้ว";
+  adminMemberError.classList.add("show");
+  return;
+ }
+
+ const profileData={firstName,lastName,phone:mobile,email,bankName,bankAccount,referral,locked};
+
+ if(origPhone){
+  const idx=users.findIndex(u=>u.phone===origPhone);
+  if(idx!==-1){
+   users[idx]={
+    ...users[idx],
+    phone,
+    password,
+    mobile,
+    email,
+    referral,
+    balance:Number(balance.toFixed(2)),
+    vip,
+    profile:profileData
+   };
+  }
+ }else{
+  users.push({
+   phone,
+   password,
+   mobile,
+   email,
+   referral,
+   avatar:"",
+   balance:Number(balance.toFixed(2)),
+   vip,
+   profile:profileData,
+   withdrawals:[]
+  });
+ }
+
+ saveUsers(users);
+ adminMemberModal.hidden=true;
+ renderAdminMembers();
+});
+
+/* Admin 2. ฝากเงิน */
+const depUserSelect=document.getElementById("depUserSelect");
+const adminDepositForm=document.getElementById("adminDepositForm");
+const depositError=document.getElementById("depositError");
+const adminDepositLogsTbody=document.getElementById("adminDepositLogsTbody");
+
+function renderAdminDepositSection(){
+ const users=getUsers();
+ depUserSelect.innerHTML=users.length
+  ?users.map(u=>`<option value="${escapeHtml(u.phone)}">${escapeHtml(u.phone)} (ยอดเงิน ${Number(u.balance||0).toFixed(2)})</option>`).join("")
+  :`<option value="">ไม่มีสมาชิกในระบบ</option>`;
+ const logs=getDepositLogs();
+ adminDepositLogsTbody.innerHTML=logs.length
+  ?logs.map(l=>`<tr><td>${escapeHtml(l.date)}</td><td><strong>${escapeHtml(l.user)}</strong></td><td><strong style="color:#15803d">+${escapeHtml(l.amount)}</strong></td><td>${escapeHtml(l.note||"-")}</td></tr>`).join("")
+  :`<tr><td colspan="4" style="text-align:center;color:#64748b;padding:24px">ยังไม่มีประวัติการฝากเงิน</td></tr>`;
+}
+
+adminDepositForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ depositError.textContent="";
+ depositError.classList.remove("show");
+ const targetUser=depUserSelect.value;
+ const amt=parseFloat(document.getElementById("depAmountInput").value);
+ const note=document.getElementById("depNoteInput").value.trim();
+ if(!targetUser){
+  depositError.textContent="กรุณาเลือกยูสเซอร์สมาชิก";
+  depositError.classList.add("show");
+  return;
+ }
+ if(isNaN(amt)||amt<=0){
+  depositError.textContent="กรุณากรอกจำนวนเงินที่ฝากให้ถูกต้อง";
+  depositError.classList.add("show");
+  return;
+ }
+ const users=getUsers();
+ const idx=users.findIndex(u=>u.phone===targetUser);
+ if(idx===-1)return;
+ users[idx].balance=Number((Number(users[idx].balance||0)+amt).toFixed(2));
+ saveUsers(users);
+
+ const logs=getDepositLogs();
+ logs.unshift({
+  date:new Date().toLocaleString(),
+  user:targetUser,
+  amount:amt.toFixed(2),
+  note:note||"ฝากเงินโดยแอดมิน"
+ });
+ saveDepositLogs(logs);
+ document.getElementById("depAmountInput").value="";
+ document.getElementById("depNoteInput").value="";
+ renderAdminDepositSection();
+});
+
+/* Admin 3. ถอนเงิน */
+const adminWithdrawsTbody=document.getElementById("adminWithdrawsTbody");
+function renderAdminWithdraws(){
+ const users=getUsers();
+ const rows=[];
+ users.forEach(u=>{
+  const p=u.profile||{};
+  const bankStr=(p.bankName||p.bankAccount)?`${p.bankName||"-"} / ${p.bankAccount||"-"}`:"ยังไม่ผูกบัญชี";
+  (Array.isArray(u.withdrawals)?u.withdrawals:[]).forEach((w,wIdx)=>{
+   rows.push({
+    user:u.phone,
+    wIdx,
+    date:w.date||"-",
+    amount:w.amount||"0.00",
+    bank:bankStr,
+    status:w.status||"รอดำเนินการ"
+   });
+  });
+ });
+ if(!rows.length){
+  adminWithdrawsTbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px">ยังไม่มีรายการถอนเงินจากสมาชิก</td></tr>`;
+  return;
+ }
+ adminWithdrawsTbody.innerHTML=rows.map(r=>{
+  const isApproved=r.status==="อนุมัติแล้ว";
+  const isRejected=r.status==="ปฏิเสธ";
+  const chipClass=isApproved?"locked":"unlocked";
+  return `<tr>
+   <td>${escapeHtml(r.date)}</td>
+   <td><strong>${escapeHtml(r.user)}</strong></td>
+   <td>${escapeHtml(r.bank)}</td>
+   <td><strong style="color:#d83b24">${escapeHtml(r.amount)}</strong></td>
+   <td><span class="status-chip ${chipClass}">${escapeHtml(r.status)}</span></td>
+   <td>
+    <div class="admin-action-group">
+     ${(!isApproved&&!isRejected)?`<button type="button" class="btn-edit-member" data-wd-action="approve" data-wd-user="${escapeHtml(r.user)}" data-wd-idx="${r.wIdx}">อนุมัติ</button><button type="button" class="btn-del-member" data-wd-action="reject" data-wd-user="${escapeHtml(r.user)}" data-wd-idx="${r.wIdx}">ปฏิเสธ</button>`:`<span style="color:#94a3b8;font-size:12px">ดำเนินการแล้ว</span>`}
+    </div>
+   </td>
+  </tr>`;
+ }).join("");
+}
+
+adminWithdrawsTbody.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-wd-action]");
+ if(!btn)return;
+ const action=btn.dataset.wdAction;
+ const targetUser=btn.dataset.wdUser;
+ const wIdx=parseInt(btn.dataset.wdIdx,10);
+ const users=getUsers();
+ const u=users.find(x=>x.phone===targetUser);
+ if(!u||!Array.isArray(u.withdrawals)||!u.withdrawals[wIdx])return;
+ if(action==="approve"){
+  u.withdrawals[wIdx].status="อนุมัติแล้ว";
+ }else if(action==="reject"){
+  if(u.withdrawals[wIdx].status!=="ปฏิเสธ"){
+   u.balance=Number((Number(u.balance||0)+parseFloat(u.withdrawals[wIdx].amount||0)).toFixed(2));
+  }
+  u.withdrawals[wIdx].status="ปฏิเสธ";
+ }
+ saveUsers(users);
+ renderAdminWithdraws();
+});
+
+/* Admin 4. รายการสั่งซื้อ */
+const adminOrdersTbody=document.getElementById("adminOrdersTbody");
+function renderAdminOrders(){
+ const orders=getOrders();
+ if(!orders.length){
+  adminOrdersTbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px">ยังไม่มีรายการสั่งซื้อ</td></tr>`;
+  return;
+ }
+ adminOrdersTbody.innerHTML=orders.map(o=>`<tr>
+  <td><strong>${escapeHtml(o.id)}</strong></td>
+  <td>${escapeHtml(o.date)}</td>
+  <td><strong>${escapeHtml(o.user)}</strong></td>
+  <td>${escapeHtml(o.summary)}</td>
+  <td><strong style="color:#d83b24">${escapeHtml(o.total)}</strong></td>
+  <td><span class="status-chip locked">${escapeHtml(o.status||"สำเร็จ")}</span></td>
+ </tr>`).join("");
+}
+
+/* Admin 5. แบนเนอร์/โปรหน้าเว็บ */
+const bannerTextInput=document.getElementById("bannerTextInput");
+const bannerImageUrlInput=document.getElementById("bannerImageUrlInput");
+const bannerImageFileInput=document.getElementById("bannerImageFileInput");
+const bannerPreviewImg=document.getElementById("bannerPreviewImg");
+const bannerPreviewText=document.getElementById("bannerPreviewText");
+
+function updateBannerPreview(){
+ const txt=(bannerTextInput.value||"").trim()||tText().adPlaceholder;
+ const imgSrc=(bannerImageUrlInput.value||"").trim();
+ bannerPreviewText.textContent=txt;
+ if(imgSrc){
+  bannerPreviewImg.src=imgSrc;
+  bannerPreviewImg.hidden=false;
+  bannerPreviewText.hidden=!(bannerTextInput.value||"").trim();
+ }else{
+  bannerPreviewImg.removeAttribute("src");
+  bannerPreviewImg.hidden=true;
+  bannerPreviewText.hidden=false;
+ }
+}
+
+function renderAdminBannerSection(){
+ const cfg=getBannerConfig();
+ bannerTextInput.value=cfg.text||"";
+ bannerImageUrlInput.value=cfg.img||"";
+ updateBannerPreview();
+}
+
+bannerTextInput.addEventListener("input",updateBannerPreview);
+bannerImageUrlInput.addEventListener("input",updateBannerPreview);
+bannerImageFileInput.addEventListener("change",()=>{
+ const file=bannerImageFileInput.files&&bannerImageFileInput.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  bannerImageUrlInput.value=String(reader.result||"");
+  updateBannerPreview();
+ };
+ reader.readAsDataURL(file);
+ bannerImageFileInput.value="";
+});
+
+document.getElementById("adminBannerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ saveBannerConfig({
+  text:bannerTextInput.value.trim(),
+  img:bannerImageUrlInput.value.trim()
+ });
+ applyStoreBanner();
+ alert("บันทึกแบนเนอร์หน้าเว็บเรียบร้อยแล้ว");
+});
+
+document.getElementById("resetBannerBtn").addEventListener("click",()=>{
+ saveBannerConfig({text:"",img:""});
+ renderAdminBannerSection();
+ applyStoreBanner();
+});
+
+/* Admin 6. add สินค้าเข้าหน้าเว็บ */
+const adminAddProductForm=document.getElementById("adminAddProductForm");
+const addProductError=document.getElementById("addProductError");
+const adminProductsTbody=document.getElementById("adminProductsTbody");
+
+function renderAdminProducts(){
+ const list=getItems();
+ adminProductsTbody.innerHTML=list.map(p=>`<tr>
+  <td><img class="thumb-preview" src="${escapeHtml(resolveImgUrl(p.img))}" alt="${escapeHtml(getProductName(p,"th"))}"></td>
+  <td><strong>${escapeHtml(getProductName(p,"th"))}</strong></td>
+  <td>${escapeHtml(getCategoryLabel(p.cat,"th"))}</td>
+  <td><strong style="color:#d83b24">฿${Number(p.price||0).toLocaleString("th-TH")}</strong></td>
+  <td><button type="button" class="btn-del-member" data-del-prod="${p.id}">ลบ</button></td>
+ </tr>`).join("");
+}
+
+adminAddProductForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ addProductError.textContent="";
+ addProductError.classList.remove("show");
+ const nameTh=document.getElementById("npNameTh").value.trim();
+ const nameEn=document.getElementById("npNameEn").value.trim()||nameTh;
+ const cat=document.getElementById("npCat").value;
+ const img=(document.getElementById("npImg").value.trim())||"photo-1505740420928-5e560c06d30e";
+ const price=parseInt(document.getElementById("npPrice").value,10);
+ const oldRaw=parseInt(document.getElementById("npOldPrice").value,10);
+ if(!nameTh||isNaN(price)||price<=0){
+  addProductError.textContent="กรุณากรอกชื่อสินค้าและราคาขายให้ถูกต้อง";
+  addProductError.classList.add("show");
+  return;
+ }
+ const oldPrice=(!isNaN(oldRaw)&&oldRaw>price)?oldRaw:Math.round(price*1.3);
+ const off=Math.max(5,Math.min(90,Math.round(((oldPrice-price)/oldPrice)*100)));
+ const list=getItems();
+ const nextId=list.reduce((m,x)=>Math.max(m,Number(x.id||0)),0)+1;
+ list.unshift({
+  id:nextId,
+  cat,
+  price,
+  old:oldPrice,
+  sold:0,
+  rating:5.0,
+  off,
+  img,
+  name:{th:nameTh,lo:nameTh,en:nameEn}
+ });
+ saveItems(list);
+ adminAddProductForm.reset();
+ renderAdminProducts();
+ render();
+});
+
+adminProductsTbody.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-del-prod]");
+ if(!btn)return;
+ const prodId=parseInt(btn.dataset.delProd,10);
+ const next=getItems().filter(x=>Number(x.id)!==prodId);
+ saveItems(next);
+ renderAdminProducts();
+ render();
+});
+
+/* Admin 7. สินค้าภารกิจ */
+const adminMissionForm=document.getElementById("adminMissionForm");
+const missionProductError=document.getElementById("missionProductError");
+const adminMissionTbody=document.getElementById("adminMissionTbody");
+
+function renderAdminMissions(){
+ const missions=getMissionItems();
+ if(!missions.length){
+  adminMissionTbody.innerHTML=`<tr><td colspan="4" style="text-align:center;color:#64748b;padding:24px">ยังไม่มีสินค้าภารกิจ</td></tr>`;
+  return;
+ }
+ adminMissionTbody.innerHTML=missions.map(m=>`<tr>
+  <td><strong>${escapeHtml(m.name)}</strong></td>
+  <td><strong style="color:#d83b24">฿${Number(m.price||0).toLocaleString("th-TH")}</strong></td>
+  <td><span class="status-chip locked">+฿${Number(m.reward||0).toFixed(2)}</span></td>
+  <td><button type="button" class="btn-del-member" data-del-mission="${escapeHtml(m.id)}">ลบ</button></td>
+ </tr>`).join("");
+}
+
+adminMissionForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ missionProductError.textContent="";
+ missionProductError.classList.remove("show");
+ const name=document.getElementById("mpName").value.trim();
+ const reward=parseFloat(document.getElementById("mpReward").value);
+ const price=parseInt(document.getElementById("mpPrice").value,10);
+ const cat=document.getElementById("mpCat").value;
+ if(!name||isNaN(price)||price<=0||isNaN(reward)||reward<0){
+  missionProductError.textContent="กรุณากรอกข้อมูลสินค้าภารกิจให้ครบถ้วน";
+  missionProductError.classList.add("show");
+  return;
+ }
+ const missions=getMissionItems();
+ missions.unshift({
+  id:"MS-"+Date.now(),
+  name,
+  price,
+  reward:Number(reward.toFixed(2)),
+  cat
+ });
+ saveMissionItems(missions);
+ adminMissionForm.reset();
+ renderAdminMissions();
+});
+
+adminMissionTbody.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-del-mission]");
+ if(!btn)return;
+ const mid=btn.dataset.delMission;
+ saveMissionItems(getMissionItems().filter(x=>x.id!==mid));
+ renderAdminMissions();
+});
+
+document.getElementById("adminViewStoreBtn").addEventListener("click",()=>{
+ adminDashboard.hidden=true;
+ storefrontPage.hidden=false;
+ loginModal.hidden=true;
+ userBadge.hidden=false;
+ userBadge.textContent="ADMIN (กลับแดชบอร์ด)";
+ userBadge.style.cursor="pointer";
+ userBadge.onclick=()=>{
+  if(isAdmin())showAdminDashboard();
+ };
+});
+
+document.getElementById("adminLogoutBtn").addEventListener("click",()=>{
+ loggedInUser=null;
+ loggedInRole="user";
+ userBadge.onclick=null;
+ userBadge.style.cursor="default";
+ try{
+  sessionStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(ROLE_KEY);
+ }catch{}
+ syncAuthUI();
+});
+
+/* Avatar Upload */
+const avatarFileInput=document.getElementById("avatarFileInput");
+function triggerAvatarUpload(){
+ if(!requireLogin())return;
+ avatarFileInput.click();
+}
+document.getElementById("avatarTrigger").addEventListener("click",triggerAvatarUpload);
+document.getElementById("uploadPhotoBtn").addEventListener("click",triggerAvatarUpload);
+avatarFileInput.addEventListener("change",()=>{
+ const file=avatarFileInput.files&&avatarFileInput.files[0];
+ if(!file||!requireLogin())return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  updateActiveUserObj(u=>{u.avatar=String(reader.result||"")});
+  renderProfileView();
+ };
+ reader.readAsDataURL(file);
+ avatarFileInput.value="";
+});
+
+/* Logout */
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+ loggedInUser=null;
+ loggedInRole="user";
+ try{
+  sessionStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(ROLE_KEY);
+ }catch{}
+ syncAuthUI();
+});
+
+/* Profile Menu Modals */
+const personalInfoModal=document.getElementById("personalInfoModal");
+const personalInfoForm=document.getElementById("personalInfoForm");
+const personalInfoError=document.getElementById("personalInfoError");
+const topupModal=document.getElementById("topupModal");
+const withdrawModal=document.getElementById("withdrawModal");
+const withdrawError=document.getElementById("withdrawError");
+const processingModal=document.getElementById("processingModal");
+const withdrawHistoryModal=document.getElementById("withdrawHistoryModal");
+const helpModal=document.getElementById("helpModal");
+const aboutModal=document.getElementById("aboutModal");
+const serviceChoiceModal=document.getElementById("serviceChoiceModal");
+const lineContactModal=document.getElementById("lineContactModal");
+const unavailableToast=document.getElementById("unavailableToast");
+
+function closeAllSecondaryModals(){
+ [personalInfoModal,topupModal,withdrawModal,withdrawHistoryModal,helpModal,aboutModal,serviceChoiceModal,lineContactModal,adminMemberModal,accountAlertModal].forEach(m=>{
+  if(m)m.hidden=true;
+ });
+}
+
+function showUnavailableAndReturnService(){
+ lineContactModal.hidden=true;
+ serviceChoiceModal.hidden=false;
+ unavailableToast.textContent=tText().whatsappUnavailable;
+ unavailableToast.hidden=false;
+ if(toastTimer)clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  unavailableToast.hidden=true;
+ },2200);
+}
+
+function openPersonalInfoModal(){
+ if(!requireLogin())return;
+ const u=getActiveUserObj();
+ if(!u)return;
+ personalInfoError.textContent="";
+ personalInfoError.classList.remove("show");
+ const p=u.profile||{};
+ document.getElementById("piUsername").value=u.phone||"";
+ document.getElementById("piEmail").value=p.email||u.email||"";
+ document.getElementById("piPhone").value=p.phone||u.mobile||"";
+ document.getElementById("piFirstName").value=p.firstName||"";
+ document.getElementById("piLastName").value=p.lastName||"";
+ document.getElementById("piBankName").value=p.bankName||"";
+ document.getElementById("piBankAccount").value=p.bankAccount||"";
+ document.getElementById("piReferral").value=p.referral||u.referral||"";
+ const isLocked=Boolean(p.locked);
+ ["piEmail","piPhone","piFirstName","piLastName","piBankName","piBankAccount","piReferral"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.readOnly=isLocked;
+  el.disabled=isLocked;
+ });
+ document.getElementById("confirmPersonalInfoBtn").hidden=isLocked;
+ document.getElementById("personalLockedBanner").hidden=!isLocked;
+ personalInfoModal.hidden=false;
+}
+
+document.getElementById("menuPersonalInfo").addEventListener("click",openPersonalInfoModal);
+
+personalInfoForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!requireLogin())return;
+ const u=getActiveUserObj();
+ if(!u||(u.profile&&u.profile.locked))return;
+ const email=document.getElementById("piEmail").value.trim();
+ const phone=document.getElementById("piPhone").value.trim();
+ const firstName=document.getElementById("piFirstName").value.trim();
+ const lastName=document.getElementById("piLastName").value.trim();
+ const bankName=document.getElementById("piBankName").value.trim();
+ const bankAccount=document.getElementById("piBankAccount").value.trim();
+ const referral=document.getElementById("piReferral").value.trim();
+ if(!email||!phone||!firstName||!lastName||!bankName||!bankAccount){
+  personalInfoError.textContent=tText().fillAllPersonalErr;
+  personalInfoError.classList.add("show");
+  return;
+ }
+ personalInfoError.textContent="";
+ personalInfoError.classList.remove("show");
+ updateActiveUserObj(user=>{
+  user.email=email;
+  user.mobile=phone;
+  user.referral=referral;
+  user.profile={firstName,lastName,phone,email,bankName,bankAccount,referral,locked:true};
+ });
+ ["piEmail","piPhone","piFirstName","piLastName","piBankName","piBankAccount","piReferral"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.readOnly=true;
+  el.disabled=true;
+ });
+ document.getElementById("confirmPersonalInfoBtn").hidden=true;
+ document.getElementById("personalLockedBanner").hidden=false;
+});
+
+document.getElementById("menuTopup").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ topupModal.hidden=false;
+});
+document.getElementById("topupOpenLineBtn").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ topupModal.hidden=true;
+ lineContactModal.hidden=false;
+});
+
+document.getElementById("menuWithdraw").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ const u=getActiveUserObj();
+ withdrawError.textContent="";
+ withdrawError.classList.remove("show");
+ document.getElementById("withdrawAmountInput").value="";
+ document.getElementById("withdrawBalanceHint").textContent=`${tText().balanceLabel} ${Number(u?u.balance:0).toFixed(2)}`;
+ withdrawModal.hidden=false;
+});
+
+document.getElementById("withdrawForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!requireLogin())return;
+ const u=getActiveUserObj();
+ if(!u)return;
+ const rawAmt=parseFloat(document.getElementById("withdrawAmountInput").value);
+ if(isNaN(rawAmt)||rawAmt<=0){
+  withdrawError.textContent=tText().invalidWithdrawErr;
+  withdrawError.classList.add("show");
+  return;
+ }
+ if(rawAmt>Number(u.balance||0)){
+  withdrawError.textContent=tText().insufficientBalanceErr;
+  withdrawError.classList.add("show");
+  return;
+ }
+ withdrawError.textContent="";
+ withdrawError.classList.remove("show");
+ const formattedAmt=rawAmt.toFixed(2);
+ updateActiveUserObj(user=>{
+  user.balance=Number((Number(user.balance||0)-rawAmt).toFixed(2));
+  user.withdrawals=Array.isArray(user.withdrawals)?user.withdrawals:[];
+  user.withdrawals.unshift({
+   amount:formattedAmt,
+   date:new Date().toLocaleString(),
+   status:"รอดำเนินการ"
+  });
+ });
+ renderProfileView();
+ withdrawModal.hidden=true;
+ processingModal.hidden=false;
+ if(processingTimer)clearTimeout(processingTimer);
+ processingTimer=setTimeout(()=>{
+  processingModal.hidden=true;
+ },3000);
+});
+
+function renderWithdrawHistory(){
+ const u=getActiveUserObj();
+ const listEl=document.getElementById("withdrawHistoryList");
+ const records=(u&&Array.isArray(u.withdrawals))?u.withdrawals:[];
+ if(!records.length){
+  listEl.innerHTML=`<div class="history-empty">${tText().withdrawHistoryEmpty}</div>`;
+  return;
+ }
+ listEl.innerHTML=records.map(r=>`<div class="history-item"><div><strong>${tText().menuWithdraw} ${r.amount}</strong> <small style="color:#64748b">(${escapeHtml(r.status||"รอดำเนินการ")})</small></div><div style="color:#78879b">${r.date}</div></div>`).join("");
+}
+document.getElementById("menuWithdrawHistory").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ renderWithdrawHistory();
+ withdrawHistoryModal.hidden=false;
+});
+
+document.getElementById("menuHelp").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ helpModal.hidden=false;
+});
+document.getElementById("menuAbout").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ aboutModal.hidden=false;
+});
+
+document.querySelectorAll("[data-close-modal]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const targetId=btn.dataset.closeModal;
+  const el=document.getElementById(targetId);
+  if(el)el.hidden=true;
+ });
+});
+[personalInfoModal,topupModal,withdrawModal,withdrawHistoryModal,helpModal,aboutModal,adminMemberModal].forEach(modal=>{
+ modal.addEventListener("click",e=>{if(e.target===modal)modal.hidden=true});
+});
+
+function tText(){return languageCopy[currentLanguage]||languageCopy.th}
+function getProductName(p,lang=currentLanguage){return p.name[lang]||p.name.th}
+function getCategoryLabel(catKey,lang=currentLanguage){
+ const dict=languageCopy[lang]||languageCopy.th;
+ return dict[catKey]||catKey;
+}
+
+function render(){
+ const t=tText();
+ const q=query.toLowerCase();
+ const items=getItems();
+ const filtered=items.filter(p=>{
+  const matchesCat=category==="all"||p.cat===category;
+  const localizedName=getProductName(p).toLowerCase();
+  const localizedCat=getCategoryLabel(p.cat).toLowerCase();
+  const matchesQuery=!q||localizedName.includes(q)||localizedCat.includes(q);
+  return matchesCat&&matchesQuery;
+ });
+ document.getElementById("resultCount").textContent=`${filtered.length} ${t.itemUnit}`;
+ if(!filtered.length){
+  grid.innerHTML=`<div class="empty">${t.noResults}</div>`;
+  return;
+ }
+ grid.innerHTML=filtered.map(p=>{
+  const pName=getProductName(p);
+  return `<article class="card"><div class="photo-wrap"><img loading="lazy" src="${escapeHtml(resolveImgUrl(p.img))}" alt="${escapeHtml(pName)}"><span class="sale">-${p.off}%</span><span class="extra">${t.freeShip}</span></div><div class="details"><div class="badges"><span class="badge pink">PAYDAY</span><span class="badge">Top Choice</span></div><div class="name">${escapeHtml(pName)}</div><div class="price-row"><span class="price">฿${Number(p.price||0).toLocaleString("th-TH")}</span><span class="old">฿${Number(p.old||0).toLocaleString("th-TH")}</span></div><div class="meta"><span class="rating">★ ${p.rating}</span> ${t.sold} ${Number(p.sold||0).toLocaleString("th-TH")}</div><div class="buy-row"><button class="buy" onclick='addCart(${p.id})'>${t.addCart}</button><button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button></div></div></article>`;
+ }).join("");
+}
+
+function cartQuantity(){let total=0;cart.forEach(q=>total+=q);return total}
+function addCart(id){
+ if(!requireLogin())return;
+ const product=getItems().find(p=>p.id===id);if(!product)return;
+ cart.set(id,(cart.get(id)||0)+1);updateCart();openCart();
+}
+function changeQuantity(id,delta){
+ if(!requireLogin())return;
+ const next=(cart.get(id)||0)+delta;
+ if(next<=0)cart.delete(id);else cart.set(id,next);
+ updateCart();
+}
+function removeFromCart(id){
+ if(!requireLogin())return;
+ cart.delete(id);updateCart();
+}
+function updateCart(){
+ const t=tText();
+ const items=getItems();
+ document.getElementById("cartCount").textContent=cartQuantity();
+ const container=document.getElementById("cartItems"),entries=[...cart.entries()];
+ if(!entries.length){
+  container.innerHTML=`<div class="cart-empty">${t.cartEmpty}</div>`;
+ } else {
+  container.innerHTML=entries.map(([id,qty])=>{
+   const p=items.find(x=>x.id===id);if(!p)return"";
+   const pName=getProductName(p);
+   return `<div class="cart-row"><img src="${escapeHtml(resolveImgUrl(p.img))}" alt="${escapeHtml(pName)}">
+   <div><div class="cart-product-name">${escapeHtml(pName)}</div><div class="cart-product-price">฿${Number(p.price||0).toLocaleString("th-TH")}</div>
+   <div class="quantity-control"><button type="button" aria-label="${t.decreaseQty}" onclick='changeQuantity(${id},-1)'>−</button><span>${qty}</span><button type="button" aria-label="${t.increaseQty}" onclick='changeQuantity(${id},1)'>+</button></div></div>
+   <button type="button" class="remove-item" onclick='removeFromCart(${id})'>${t.removeItem}</button></div>`;
+  }).join("");
+ }
+ const total=entries.reduce((sum,[id,qty])=>{
+  const p=items.find(x=>x.id===id);
+  return sum+(p?Number(p.price||0)*qty:0);
+ },0);
+ document.getElementById("cartTotal").textContent="฿"+total.toLocaleString("th-TH");
+}
+
+function openCart(){
+ if(!requireLogin())return;
+ document.getElementById("cartPanel").hidden=false;
+ document.getElementById("cartToggle").setAttribute("aria-expanded","true");
+}
+function closeCart(){document.getElementById("cartPanel").hidden=true;document.getElementById("cartToggle").setAttribute("aria-expanded","false")}
+document.getElementById("cartToggle").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ if(document.getElementById("cartPanel").hidden)openCart();else closeCart();
+});
+document.getElementById("closeCart").addEventListener("click",closeCart);
+document.addEventListener("click",e=>{if(!e.target.closest("#cartPanel")&&!e.target.closest("#cartToggle")&&!e.target.closest(".buy"))closeCart()});
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ const entries=[...cart.entries()];
+ const items=getItems();
+ if(entries.length){
+  const summaryParts=[];
+  let totalAmt=0;
+  entries.forEach(([id,qty])=>{
+   const p=items.find(x=>x.id===id);
+   if(p){
+    summaryParts.push(`${getProductName(p,"th")} x${qty}`);
+    totalAmt+=Number(p.price||0)*qty;
+   }
+  });
+  const orders=getOrders();
+  orders.unshift({
+   id:"ORD-"+Date.now().toString().slice(-6),
+   date:new Date().toLocaleString(),
+   user:loggedInUser||"-",
+   summary:summaryParts.join(", "),
+   total:"฿"+totalAmt.toLocaleString("th-TH"),
+   status:"สำเร็จ"
+  });
+  saveOrders(orders);
+ }
+ alert(tText().checkoutAlert);
+});
+
+homeNav.addEventListener("click",e=>{
+ e.preventDefault();
+ navigateToPage("shop");
+});
+ordersNav.addEventListener("click",e=>{
+ e.preventDefault();
+ navigateToPage("shop");
+});
+accountNav.addEventListener("click",e=>{
+ e.preventDefault();
+ navigateToPage("profile");
+});
+document.getElementById("serviceNav").addEventListener("click",e=>{
+ e.preventDefault();
+ if(!requireLogin())return;
+ serviceChoiceModal.hidden=false;
+});
+document.getElementById("openLineContact").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ serviceChoiceModal.hidden=true;lineContactModal.hidden=false;
+});
+document.getElementById("openWhatsAppContact").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ showUnavailableAndReturnService();
+});
+document.getElementById("copyLineIdBtn").addEventListener("click",()=>{
+ const lineId="@978irvfq";
+ const copyBtn=document.getElementById("copyLineIdBtn");
+ const doneMsg=tText().copiedLineId;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(lineId).catch(()=>{});
+ }
+ copyBtn.textContent=doneMsg;
+ setTimeout(()=>{
+  copyBtn.textContent=tText().copyLineId;
+ },1800);
+});
+document.querySelectorAll("[data-close-service]").forEach(btn=>btn.addEventListener("click",()=>serviceChoiceModal.hidden=true));
+document.querySelectorAll("[data-close-line]").forEach(btn=>btn.addEventListener("click",()=>lineContactModal.hidden=true));
+serviceChoiceModal.addEventListener("click",e=>{if(e.target===serviceChoiceModal)serviceChoiceModal.hidden=true});
+lineContactModal.addEventListener("click",e=>{if(e.target===lineContactModal)lineContactModal.hidden=true});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  if(!accountAlertModal.hidden){
+   e.preventDefault();
+   closeAccountNotFoundPopup();
+   return;
+  }
+  if(!isAuthenticated()){
+   e.preventDefault();
+   openMandatoryLogin(true);
+   return;
+  }
+  if(!processingModal.hidden)return;
+  closeAllSecondaryModals();
+ }
+});
+
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ if(!requireLogin())return;
+ navigateToPage("shop");
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render();
+}));
+document.getElementById("searchBtn").addEventListener("click",()=>{
+ if(!requireLogin())return;
+ navigateToPage("shop");
+ query=document.getElementById("search").value.trim();render();
+});
+document.getElementById("search").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  if(!requireLogin()){e.preventDefault();return;}
+  navigateToPage("shop");
+  query=e.target.value.trim();render();
+ }
+});
+
+function applyLanguage(lang){
+ currentLanguage=languageCopy[lang]?lang:"th";
+ document.documentElement.lang=currentLanguage;
+ const t=tText();
+ if(t.pageTitle)document.title=t.pageTitle;
+ document.getElementById("languageLabel").textContent=t.label;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[key])el.innerHTML=t[key]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(t[key])el.placeholder=t[key]});
+ document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>{const key=el.dataset.i18nAriaLabel;if(t[key])el.setAttribute("aria-label",t[key])});
+ document.getElementById("loginModalTitle").textContent=authMode==="login"?t.loginTitle:t.registerTitle;
+ if(currentErrorKey&&loginError.classList.contains("show")){
+  loginError.textContent=t[currentErrorKey]||"";
+ }
+ applyStoreBanner();
+ renderProfileView();
+ render();
+ updateCart();
+}
+
+const languageButton=document.getElementById("languageButton");
+const languageMenu=document.getElementById("languageMenu");
+languageButton.addEventListener("click",()=>{
+ const isOpen=languageButton.getAttribute("aria-expanded")==="true";
+ languageButton.setAttribute("aria-expanded",String(!isOpen));
+ languageMenu.hidden=isOpen;
+});
+languageMenu.querySelectorAll("[data-lang]").forEach(option=>option.addEventListener("click",()=>{
+ applyLanguage(option.dataset.lang);
+ languageMenu.hidden=true;
+ languageButton.setAttribute("aria-expanded","false");
+}));
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".language-wrap")){languageMenu.hidden=true;languageButton.setAttribute("aria-expanded","false")}
+});
+
+applyStoreBanner();
+render();
+updateCart();
+syncAuthUI();
+</script></body></html>
